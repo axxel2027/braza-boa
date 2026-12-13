@@ -63,6 +63,35 @@ h3 {
   box-shadow: 0 8px 25px #00000030;
 }
 
+ .resumo-admin {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-top: 20px;
+}
+
+.resumo-admin .card {
+  margin: 0;
+  border-left: 4px solid var(--laranja);
+  min-width: 0;
+}
+
+.resumo-admin .card h3 {
+  font-size: 15px;
+  color: var(--cinza);
+}
+
+.resumo-admin .card h2 {
+  font-size: 27px;
+  color: var(--amarelo);
+}
+
+@media (max-width: 700px) {
+  .resumo-admin {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+  
 input {
   display: block;
   width: 100%;
