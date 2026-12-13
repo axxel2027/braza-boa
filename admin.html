@@ -252,13 +252,42 @@ async function carregarPedidos() {
       item => item.order_id === pedido.id
     );
 
-    const produtos = itensPedido.map(item => `
+    const produtos = itensPedido.map(item => {
+  const adicionais = Array.isArray(item.complements)
+    ? item.complements
+    : [];
+
+  const totalAdicionais = adicionais.reduce(
+    (soma, c) => soma + Number(c.price || 0), 0
+  );
+
+  const quantidade = Number(item.quantity || 1);
+  const precoBase = Number(item.unit_price || 0);
+  const totalItem = quantidade * (precoBase + totalAdicionais);
+
+  const listaAdicionais = adicionais.length
+    ? adicionais.map(c => `
+        <div style="color:#facc15;font-size:14px;margin-left:15px;">
+          + ${escapar(c.name)} — ${dinheiro(c.price)}
+        </div>
+      `).join("")
+    : `<small style="margin-left:15px;">Sem adicionais</small>`;
+
+  return `
+    <div style="margin-bottom:15px;">
       <p>
-        ${escapar(item.quantity)}x
-        ${escapar(item.product_name)}
-        — ${dinheiro(item.unit_price)}
+        <b>${quantidade}x ${escapar(item.product_name)}</b>
+        — ${dinheiro(precoBase)}
       </p>
-    `).join("");
+
+      ${listaAdicionais}
+
+      <p style="text-align:right;color:#4ade80;">
+        Total do item: ${dinheiro(totalItem)}
+      </p>
+    </div>
+  `;
+}).join("");
 
     let proximoStatus = null;
     let textoBotao = "";
