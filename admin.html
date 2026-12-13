@@ -157,7 +157,33 @@ small {
     max-width: 100%;
   }
 }
+.menu-admin {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+  gap: 10px;
+  margin: 22px 0;
+}
 
+.menu-admin button {
+  background: #222225;
+  border: 1px solid #39393e;
+  color: #facc15;
+  padding: 16px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  min-height: 55px;
+}
+
+.menu-admin button:hover {
+  background: #f97316;
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .menu-admin {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
 </style>
 </head>
 
@@ -178,6 +204,15 @@ small {
 </div>
 
 <div id="painel">
+  <div class="menu-admin">
+  <button onclick="abrirAba('inicio')">🏠 Início</button>
+  <button onclick="abrirAba('pedidos')">🛒 Pedidos</button>
+  <button onclick="abrirAba('cardapio')">🍖 Cardápio</button>
+  <button onclick="abrirAba('complementos')">➕ Complementos</button>
+  <button onclick="abrirAba('avaliacoes')">⭐ Avaliações</button>
+  <button onclick="abrirAba('desempenho')">📊 Desempenho</button>
+  <button onclick="abrirAba('configuracoes')">⚙️ Configurações</button>
+  </div>
   <p id="usuario"></p>
 
   <button class="atualizar" id="btnAtualizar">
@@ -186,7 +221,44 @@ small {
 
   <button class="sair" id="btnSair">SAIR</button>
 
-  <div id="listaPedidos"></div>
+  <div id="conteudoAdmin">
+
+  <section id="aba-inicio" class="aba-admin">
+    <h2>🏠 Visão geral</h2>
+    <p>Bem-vindo ao painel da BRAZA BOA!</p>
+  </section>
+
+  <section id="aba-pedidos" class="aba-admin" style="display:none;">
+    <h2>🛒 Gerenciamento de pedidos</h2>
+    <div id="listaPedidos"></div>
+  </section>
+
+  <section id="aba-cardapio" class="aba-admin" style="display:none;">
+    <h2>🍖 Cardápio</h2>
+    <p>Gerenciamento dos produtos.</p>
+  </section>
+
+  <section id="aba-complementos" class="aba-admin" style="display:none;">
+    <h2>➕ Complementos</h2>
+    <p>Gerenciamento dos adicionais.</p>
+  </section>
+
+  <section id="aba-avaliacoes" class="aba-admin" style="display:none;">
+    <h2>⭐ Avaliações</h2>
+    <p>Avaliações dos clientes.</p>
+  </section>
+
+  <section id="aba-desempenho" class="aba-admin" style="display:none;">
+    <h2>📊 Desempenho</h2>
+    <p>Relatórios da BRAZA BOA.</p>
+  </section>
+
+  <section id="aba-configuracoes" class="aba-admin" style="display:none;">
+    <h2>⚙️ Configurações</h2>
+    <p>Configurações da loja.</p>
+  </section>
+
+  </div>
 </div>
 
 </div>
@@ -453,7 +525,22 @@ async function atualizarStatus(id, novoStatus) {
   alert("Status atualizado com sucesso!");
   carregarPedidos();
 }
+// NAVEGAÇÃO ENTRE AS ABAS
+function abrirAba(nome) {
+  document.querySelectorAll(".aba-admin").forEach(aba => {
+    aba.style.display = "none";
+  });
 
+  const selecionada = document.getElementById("aba-" + nome);
+
+  if (selecionada) {
+    selecionada.style.display = "block";
+  }
+
+  if (nome === "pedidos") {
+    carregarPedidos();
+  }
+}
 verificarLogin();
 </script>
 
