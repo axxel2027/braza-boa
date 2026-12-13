@@ -289,8 +289,37 @@ small {
   </section>
 
   <section id="aba-cardapio" class="aba-admin" style="display:none;">
-    <h2>🍖 Cardápio</h2>
-    <p>Gerenciamento dos produtos.</p>
+
+  <h2>Gerenciamento do cardápio</h2>
+
+  <div class="card">
+    <h3>Cadastrar produto</h3>
+
+    <label>Nome do produto</label>
+    <input type="text" id="produtoNome" placeholder="Ex: Jantinha de carne">
+
+    <label>Descrição</label>
+    <input type="text" id="produtoDescricao" placeholder="Descrição do produto">
+
+    <label>Preço</label>
+    <input type="number" id="produtoPreco" placeholder="Ex: 15.90" step="0.01">
+
+    <label>Categoria</label>
+    <select id="produtoCategoria">
+  <option value="">Carregando categorias...</option>
+    </select>
+
+    <label>Foto do produto (URL)</label>
+    <input type="url" id="produtoFoto" placeholder="Cole o link da foto">
+
+    <button onclick="salvarProduto()">SALVAR PRODUTO</button>
+  </div>
+
+  <div class="card">
+    <h3>Produtos cadastrados</h3>
+    <div id="listaProdutos"></div>
+  </div>
+
   </section>
 
   <section id="aba-complementos" class="aba-admin" style="display:none;">
@@ -362,6 +391,34 @@ function dinheiro(valor) {
     currency: "BRL"
   });
 }
+
+  // CARREGAR CATEGORIAS
+async function carregarCategorias() {
+  const campo = document.getElementById("produtoCategoria");
+
+  campo.innerHTML = '<option value="">Carregando...</option>';
+
+  const { data, error } = await supabaseClient
+    .from("categories")
+    .select("id, name")
+    .eq("is_active", true)
+    .order("sort_order");
+
+  if (error) {
+    campo.innerHTML = '<option value="">Erro ao carregar categorias</option>';
+    alert("Erro: " + error.message);
+    return;
+  }
+
+  campo.innerHTML = '<option value="">Selecione uma categoria</option>';
+
+  (data || []).forEach(categoria => {
+    const option = document.createElement("option");
+    option.value = categoria.id;
+    option.textContent = categoria.name;
+    campo.appendChild(option);
+  });
+      }
 
 // CARREGAR RESUMO DA LOJA
 async function carregarResumo() {
@@ -627,6 +684,9 @@ function abrirAba(nome) {
 
   if (nome === "pedidos") {
     carregarPedidos();
+  }
+  if (nome === "cardapio") {
+  carregarCategorias();
   }
 }
 verificarLogin();
