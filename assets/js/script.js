@@ -73,7 +73,7 @@ function selecionarComplemento(id) {
     '#listaComplementos input[type="checkbox"]:checked'
   );
 
-  if (checkbox.length > 4) {
+  if (checkbox.length > 5) {
     const ultimo = document.querySelector(
       `#listaComplementos input[value="${id}"]`
     );
