@@ -287,25 +287,7 @@ document.getElementById("btnConfirmPoint").onclick = () => {
 
   atualizarCarrinho();
 };
-  if (!itemAtual) return;
 
-  const selecionado = document.querySelector(
-    'input[name="ponto"]:checked'
-  );
-
-  const ponto = selecionado ? selecionado.value : "Ao ponto";
-
-  carrinho.push({
-    ...itemAtual,
-    ponto
-  });
-
-  itemAtual = null;
-
-  document.getElementById("pointModal").classList.remove("active");
-
-  atualizarCarrinho();
-};
 
 // ATUALIZAR CARRINHO
 function atualizarCarrinho() {
