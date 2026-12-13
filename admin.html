@@ -420,6 +420,49 @@ async function carregarCategorias() {
   });
       }
 
+// SALVAR PRODUTO
+async function salvarProduto() {
+  const nome = document.getElementById("produtoNome").value.trim();
+  const descricao = document.getElementById("produtoDescricao").value.trim();
+  const preco = Number(
+    document.getElementById("produtoPreco").value.replace(",", ".")
+  );
+  const categoria = document.getElementById("produtoCategoria").value;
+  const foto = document.getElementById("produtoFoto").value.trim();
+
+  if (!nome || !categoria || !preco || preco <= 0) {
+    alert("Preencha o nome, a categoria e um preço válido.");
+    return;
+  }
+
+  const { error } = await supabaseClient
+    .from("products")
+    .insert([{
+      name: nome,
+      description: descricao,
+      price: preco,
+      category_id: categoria,
+      image_url: foto || null,
+      stock_quantity: 0,
+      is_active: true,
+      is_available: true,
+      sort_order: 1
+    }]);
+
+  if (error) {
+    alert("Erro ao cadastrar produto: " + error.message);
+    return;
+  }
+
+  alert("Produto cadastrado com sucesso!");
+
+  document.getElementById("produtoNome").value = "";
+  document.getElementById("produtoDescricao").value = "";
+  document.getElementById("produtoPreco").value = "";
+  document.getElementById("produtoCategoria").value = "";
+  document.getElementById("produtoFoto").value = "";
+                                                          }
+  
 // CARREGAR RESUMO DA LOJA
 async function carregarResumo() {
 
