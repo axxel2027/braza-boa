@@ -224,9 +224,35 @@ small {
   <div id="conteudoAdmin">
 
   <section id="aba-inicio" class="aba-admin">
-    <h2>🏠 Visão geral</h2>
-    <p>Bem-vindo ao painel da BRAZA BOA!</p>
-  </section>
+
+  <h2>🏠 Visão geral</h2>
+  <p>Resumo da sua loja BRAZA BOA</p>
+
+  <div class="resumo-admin">
+
+    <div class="card">
+      <h3>🛒 Total de pedidos</h3>
+      <h2 id="totalPedidos">0</h2>
+    </div>
+
+    <div class="card">
+      <h3>💰 Faturamento</h3>
+      <h2 id="faturamento">R$ 0,00</h2>
+    </div>
+
+    <div class="card">
+      <h3>🔥 Em preparo</h3>
+      <h2 id="pedidosPreparo">0</h2>
+    </div>
+
+    <div class="card">
+      <h3>✅ Entregues</h3>
+      <h2 id="pedidosEntregues">0</h2>
+    </div>
+
+  </div>
+
+</section>
 
   <section id="aba-pedidos" class="aba-admin" style="display:none;">
     <h2>🛒 Gerenciamento de pedidos</h2>
@@ -308,6 +334,40 @@ function dinheiro(valor) {
   });
 }
 
+// CARREGAR RESUMO DA LOJA
+async function carregarResumo() {
+
+  const { data: pedidos, error } = await supabaseClient
+    .from("orders")
+    .select("total, order_status");
+
+  if (error) {
+    console.log("Erro ao carregar resumo:", error.message);
+    return;
+  }
+
+  const listaPedidos = pedidos || [];
+
+  const totalPedidos = listaPedidos.length;
+
+  const faturamento = listaPedidos
+    .filter(p => p.order_status === "delivered")
+    .reduce((soma, p) => soma + Number(p.total || 0), 0);
+
+  const emPreparo = listaPedidos.filter(
+    p => p.order_status === "preparing"
+  ).length;
+
+  const entregues = listaPedidos.filter(
+    p => p.order_status === "delivered"
+  ).length;
+
+  document.getElementById("totalPedidos").textContent = totalPedidos;
+  document.getElementById("faturamento").textContent = dinheiro(faturamento);
+  document.getElementById("pedidosPreparo").textContent = emPreparo;
+  document.getElementById("pedidosEntregues").textContent = entregues;
+    }
+  
 // LOGIN
 document.getElementById("btnLogin").onclick = async function() {
   mensagem.textContent = "Verificando acesso...";
@@ -352,6 +412,7 @@ async function verificarLogin() {
 
   document.getElementById("usuario").textContent =
     "Administrador: " + email;
+  carregarResumo();
 }
 
 // SAIR
