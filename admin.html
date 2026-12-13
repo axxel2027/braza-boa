@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -6,734 +5,417 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin - BRAZA BOA</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-
-* {
-  box-sizing: border-box;
-}
-
-:root {
-  --fundo: #0c0c0e;
-  --painel: #18181b;
-  --painel2: #222225;
-  --borda: #333337;
-  --amarelo: #facc15;
-  --laranja: #f97316;
-  --texto: #f5f5f5;
-  --cinza: #a1a1aa;
-}
-
-body {
-  margin: 0;
-  padding: 24px;
-  background: var(--fundo);
-  color: var(--texto);
-  font-family: Arial, sans-serif;
-}
-
-.container {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-h1 {
-  color: var(--amarelo);
-  font-size: 30px;
-  margin-bottom: 5px;
-}
-
-h2 {
-  color: var(--texto);
-  font-size: 21px;
-}
-
-h3 {
-  color: var(--amarelo);
-}
-
-.card {
-  background: var(--painel);
-  border: 1px solid var(--borda);
-  border-radius: 16px;
-  padding: 22px;
-  margin: 18px 0;
-  overflow-wrap: anywhere;
-  box-shadow: 0 8px 25px #00000030;
-}
-
- .resumo-admin {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 16px;
-  margin-top: 20px;
-}
-
-.resumo-admin .card {
-  margin: 0;
-  border-left: 4px solid var(--laranja);
-  min-width: 0;
-}
-
-.resumo-admin .card h3 {
-  font-size: 15px;
-  color: var(--cinza);
-}
-
-.resumo-admin .card h2 {
-  font-size: 27px;
-  color: var(--amarelo);
-}
-
-@media (max-width: 700px) {
-  .resumo-admin {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-  
-input {
-  display: block;
-  width: 100%;
-  padding: 15px;
-  margin: 14px 0;
-  border-radius: 10px;
-  border: 1px solid var(--borda);
-  background: #101013;
-  color: white;
-  font-size: 16px;
-}
-
-input:focus {
-  outline: 1px solid var(--amarelo);
-  border-color: var(--amarelo);
-}
-
-button {
-  padding: 13px 18px;
-  border: none;
-  border-radius: 10px;
-  background: var(--laranja);
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 5px 3px 5px 0;
-  transition: .2s;
-}
-
-button:hover {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
-}
-
-button:disabled {
-  opacity: .5;
-  cursor: not-allowed;
-}
-
-.sair {
-  background: #991b1b;
-}
-
-.atualizar {
-  background: #854d0e;
-}
-
-.acao {
-  background: #166534;
-}
-
-.status {
-  color: var(--amarelo);
-  font-weight: bold;
-  padding: 10px;
-  background: #facc1512;
-  border-radius: 8px;
-}
-
-.linha {
-  border-top: 1px solid var(--borda);
-  margin: 18px 0;
-  padding-top: 14px;
-}
-
-#painel {
-  display: none;
-}
-
-#usuario {
-  color: var(--cinza);
-}
-
-small {
-  color: var(--cinza);
-}
-
-@media (max-width: 600px) {
-  body {
-    padding: 14px;
-  }
-
-  h1 {
-    font-size: 25px;
-  }
-
-  .card {
-    padding: 16px;
-  }
-
-  button {
-    max-width: 100%;
-  }
-}
-.menu-admin {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
-  gap: 10px;
-  margin: 22px 0;
-}
-
-.menu-admin button {
-  background: #222225;
-  border: 1px solid #39393e;
-  color: #facc15;
-  padding: 16px 10px;
-  border-radius: 12px;
-  font-size: 14px;
-  min-height: 55px;
-}
-
-.menu-admin button:hover {
-  background: #f97316;
-  color: white;
-}
-
-@media (max-width: 600px) {
-  .menu-admin {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
+*{box-sizing:border-box}
+:root{--fundo:#0c0c0e;--painel:#18181b;--painel2:#222225;--borda:#333337;--amarelo:#facc15;--laranja:#f97316;--texto:#f5f5f5;--cinza:#a1a1aa;--verde:#16a34a;--vermelho:#b91c1c}
+body{margin:0;padding:20px;background:var(--fundo);color:var(--texto);font-family:Arial,sans-serif}
+.container{width:100%;max-width:1250px;margin:auto}
+h1{color:var(--amarelo);font-size:28px;margin-bottom:4px}h2{font-size:21px}h3{color:var(--amarelo);font-size:17px}
+.card{background:var(--painel);border:1px solid var(--borda);border-radius:14px;padding:18px;margin:15px 0;overflow-wrap:anywhere}
+input,select,textarea{display:block;width:100%;padding:13px;margin:10px 0 15px;border-radius:9px;border:1px solid var(--borda);background:#101013;color:white;font-size:16px}
+textarea{min-height:90px;resize:vertical}label{display:block;color:var(--cinza);font-size:14px}
+button{padding:11px 14px;border:0;border-radius:9px;background:var(--laranja);color:white;font-weight:bold;cursor:pointer;margin:4px 4px 4px 0}
+button:disabled{opacity:.5;cursor:not-allowed}.sec{background:#3f3f46}.danger{background:var(--vermelho)}.good{background:#166534}.warn{background:#854d0e}
+.menu-admin{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:20px 0}
+.menu-admin button{background:var(--painel2);border:1px solid var(--borda);color:var(--amarelo);min-height:48px}
+.menu-admin button.ativo{background:var(--laranja);color:white}
+.resumo{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.resumo .card{margin:0;border-left:4px solid var(--laranja)}
+.numero{font-size:26px;color:var(--amarelo);font-weight:bold}
+.grid-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.item{border-top:1px solid var(--borda);padding:14px 0}
+.item:first-child{border-top:0}.muted,small{color:var(--cinza)}
+.status{display:inline-block;color:var(--amarelo);background:#facc1515;padding:8px;border-radius:7px;font-weight:bold}
+.pill{display:inline-block;padding:4px 8px;border-radius:6px;background:#333;color:#eee;font-size:12px}
+.linha{border-top:1px solid var(--borda);margin:14px 0;padding-top:12px}
+.preview{width:74px;height:74px;object-fit:cover;border-radius:9px;background:#333;float:right}
+#painel{display:none}.aba-admin{display:none}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--borda);vertical-align:top}th{color:var(--amarelo)}
+.tabela-wrap{overflow-x:auto}
+@media(max-width:700px){body{padding:12px}.resumo{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-form{grid-template-columns:1fr}.card{padding:14px}.numero{font-size:22px}button{font-size:13px}}
 </style>
 </head>
-
 <body>
 <div class="container">
-
-<h1>🍖 BRAZA BOA</h1>
+<h1>BRAZA BOA</h1>
 <h2>Painel administrativo</h2>
 
 <div class="card" id="login">
   <h2>Entrar no painel</h2>
-  <input id="email" type="email"
-    placeholder="E-mail do administrador">
-  <input id="senha" type="password"
-    placeholder="Sua senha">
+  <input id="email" type="email" placeholder="E-mail do administrador" autocomplete="username">
+  <input id="senha" type="password" placeholder="Sua senha" autocomplete="current-password">
   <button id="btnLogin">ENTRAR</button>
-  <p id="mensagem"></p>
+  <p id="mensagem" class="muted"></p>
 </div>
 
 <div id="painel">
   <div class="menu-admin">
-    <button onclick="abrirAba('inicio')">Início</button>
-    <button onclick="abrirAba('pedidos')">Pedidos</button>
-    <button onclick="abrirAba('cardapio')">Cardápio</button>
-    <button onclick="abrirAba('complementos')">Complementos</button>
-    <button onclick="abrirAba('avaliacoes')">Avaliações</button>
-    <button onclick="abrirAba('desempenho')">Desempenho</button>
-    <button onclick="abrirAba('configuracoes')">Configurações</button>
+    <button data-aba="inicio" onclick="abrirAba('inicio')">Início</button>
+    <button data-aba="pedidos" onclick="abrirAba('pedidos')">Pedidos</button>
+    <button data-aba="cardapio" onclick="abrirAba('cardapio')">Cardápio</button>
+    <button data-aba="complementos" onclick="abrirAba('complementos')">Complementos</button>
+    <button data-aba="avaliacoes" onclick="abrirAba('avaliacoes')">Avaliações</button>
+    <button data-aba="desempenho" onclick="abrirAba('desempenho')">Desempenho</button>
+    <button data-aba="configuracoes" onclick="abrirAba('configuracoes')">Configurações</button>
   </div>
-  <p id="usuario"></p>
-
-  <button class="atualizar" id="btnAtualizar">
-    ATUALIZAR PEDIDOS
-  </button>
-
-  <button class="sair" id="btnSair">SAIR</button>
-
-  <div id="conteudoAdmin">
+  <p id="usuario" class="muted"></p>
+  <button class="warn" id="btnAtualizar">ATUALIZAR PEDIDOS</button>
+  <button class="danger" id="btnSair">SAIR</button>
 
   <section id="aba-inicio" class="aba-admin">
-
-  <h2>🏠 Visão geral</h2>
-  <p>Resumo da sua loja BRAZA BOA</p>
-
-  <div class="resumo-admin">
-
-    <div class="card">
-      <h3>Total de pedidos</h3>
-      <h2 id="totalPedidos">0</h2>
+    <h2>Visão geral</h2>
+    <p class="muted">Resumo da sua loja BRAZA BOA.</p>
+    <div class="resumo">
+      <div class="card"><div class="muted">Total de pedidos</div><div class="numero" id="totalPedidos">0</div></div>
+      <div class="card"><div class="muted">Faturamento entregue</div><div class="numero" id="faturamento">R$ 0,00</div></div>
+      <div class="card"><div class="muted">Em preparo</div><div class="numero" id="pedidosPreparo">0</div></div>
+      <div class="card"><div class="muted">Entregues</div><div class="numero" id="pedidosEntregues">0</div></div>
     </div>
+    <div class="card"><h3>Últimos pedidos</h3><div id="ultimosPedidos" class="muted">Carregando...</div></div>
+  </section>
 
+  <section id="aba-pedidos" class="aba-admin">
+    <h2>Gerenciamento de pedidos</h2>
+    <div id="listaPedidos">Carregando...</div>
+  </section>
+
+  <section id="aba-cardapio" class="aba-admin">
+    <h2>Gerenciamento do cardápio</h2>
     <div class="card">
-      <h3>Faturamento</h3>
-      <h2 id="faturamento">R$ 0,00</h2>
+      <h3 id="tituloFormProduto">Cadastrar produto</h3>
+      <input type="hidden" id="produtoId">
+      <div class="grid-form">
+        <div><label>Nome do produto</label><input id="produtoNome" placeholder="Ex.: Jantinha de carne"></div>
+        <div><label>Preço (R$)</label><input id="produtoPreco" type="number" min="0.01" step="0.01" placeholder="15.90"></div>
+        <div><label>Categoria</label><select id="produtoCategoria"><option value="">Carregando categorias...</option></select></div>
+        <div><label>Quantidade em estoque (opcional)</label><input id="produtoEstoque" type="number" min="0" step="1" value="0"></div>
+      </div>
+      <label>Descrição</label><textarea id="produtoDescricao" placeholder="Descrição do produto"></textarea>
+      <label>Foto do produto (URL)</label><input id="produtoFoto" type="url" placeholder="https://...">
+      <label><input id="produtoDisponivel" type="checkbox" checked style="display:inline;width:auto;margin-right:8px">Disponível para venda</label>
+      <button onclick="salvarProduto()">SALVAR PRODUTO</button>
+      <button class="sec" onclick="limparFormProduto()">CANCELAR E LIMPAR</button>
     </div>
+    <div class="card"><h3>Produtos cadastrados</h3><div id="listaProdutos">Carregando...</div></div>
+  </section>
 
+  <section id="aba-complementos" class="aba-admin">
+    <h2>Gerenciamento de complementos</h2>
     <div class="card">
-      <h3>Em preparo</h3>
-      <h2 id="pedidosPreparo">0</h2>
+      <h3 id="tituloFormComplemento">Cadastrar complemento</h3>
+      <input type="hidden" id="complementoId">
+      <div class="grid-form">
+        <div><label>Nome</label><input id="complementoNome" placeholder="Ex.: Ovo frito"></div>
+        <div><label>Preço (R$)</label><input id="complementoPreco" type="number" min="0.01" step="0.01" placeholder="3.00"></div>
+        <div><label>Ordem de exibição</label><input id="complementoOrdem" type="number" min="0" step="1" value="1"></div>
+        <div><label>Foto (URL, opcional)</label><input id="complementoFoto" type="url" placeholder="https://..."></div>
+      </div>
+      <label>Descrição</label><textarea id="complementoDescricao" placeholder="Descrição opcional"></textarea>
+      <label><input id="complementoAtivo" type="checkbox" checked style="display:inline;width:auto;margin-right:8px">Ativo no cardápio</label>
+      <button onclick="salvarComplemento()">SALVAR COMPLEMENTO</button>
+      <button class="sec" onclick="limparFormComplemento()">CANCELAR E LIMPAR</button>
     </div>
+    <div class="card"><h3>Complementos cadastrados</h3><div id="listaComplementos">Carregando...</div></div>
+  </section>
 
+  <section id="aba-avaliacoes" class="aba-admin">
+    <h2>Avaliações dos clientes</h2>
+    <div class="card"><div id="listaAvaliacoes">Carregando...</div></div>
+  </section>
+
+  <section id="aba-desempenho" class="aba-admin">
+    <h2>Desempenho da loja</h2>
+    <div class="resumo">
+      <div class="card"><div class="muted">Pedidos entregues</div><div class="numero" id="desempenhoPedidos">0</div></div>
+      <div class="card"><div class="muted">Faturamento entregue</div><div class="numero" id="desempenhoFaturamento">R$ 0,00</div></div>
+      <div class="card"><div class="muted">Ticket médio</div><div class="numero" id="ticketMedio">R$ 0,00</div></div>
+      <div class="card"><div class="muted">Média das avaliações</div><div class="numero" id="mediaAvaliacoes">—</div></div>
+    </div>
+    <div class="card"><h3>Produtos mais vendidos</h3><div id="maisVendidos">Carregando...</div></div>
+  </section>
+
+  <section id="aba-configuracoes" class="aba-admin">
+    <h2>Configurações da loja</h2>
     <div class="card">
-      <h3>Entregues</h3>
-      <h2 id="pedidosEntregues">0</h2>
+      <p class="muted">Defina o funcionamento exibido no painel. O horário de funcionamento público só será aplicado ao site quando a página de pedidos também consultar estas configurações.</p>
+      <label><input id="lojaAberta" type="checkbox" style="display:inline;width:auto;margin-right:8px">Loja aberta para receber pedidos</label>
+      <div class="grid-form">
+        <div><label>Horário de abertura</label><input id="horaAbertura" type="time" value="17:00"></div>
+        <div><label>Horário de fechamento</label><input id="horaFechamento" type="time" value="23:00"></div>
+        <div><label>Entrega fixa até 4 km (R$)</label><input id="taxaBase" type="number" step="0.01" value="5"></div>
+        <div><label>Adicional por km após 4 km (R$)</label><input id="taxaKm" type="number" step="0.01" value="2"></div>
+        <div><label>Distância máxima de entrega (km)</label><input id="distanciaMaxima" type="number" step="0.1" value="15"></div>
+      </div>
+      <button onclick="salvarConfiguracoes()">SALVAR CONFIGURAÇÕES</button>
+      <p id="mensagemConfig" class="muted"></p>
     </div>
-
-  </div>
-
-</section>
-
-  <section id="aba-pedidos" class="aba-admin" style="display:none;">
-    <h2>🛒 Gerenciamento de pedidos</h2>
-    <div id="listaPedidos"></div>
   </section>
-
-  <section id="aba-cardapio" class="aba-admin" style="display:none;">
-
-  <h2>Gerenciamento do cardápio</h2>
-
-  <div class="card">
-    <h3>Cadastrar produto</h3>
-
-    <label>Nome do produto</label>
-    <input type="text" id="produtoNome" placeholder="Ex: Jantinha de carne">
-
-    <label>Descrição</label>
-    <input type="text" id="produtoDescricao" placeholder="Descrição do produto">
-
-    <label>Preço</label>
-    <input type="number" id="produtoPreco" placeholder="Ex: 15.90" step="0.01">
-
-    <label>Categoria</label>
-    <select id="produtoCategoria">
-  <option value="">Carregando categorias...</option>
-    </select>
-
-    <label>Foto do produto (URL)</label>
-    <input type="url" id="produtoFoto" placeholder="Cole o link da foto">
-
-    <button onclick="salvarProduto()">SALVAR PRODUTO</button>
-  </div>
-
-  <div class="card">
-    <h3>Produtos cadastrados</h3>
-    <div id="listaProdutos"></div>
-  </div>
-
-  </section>
-
-  <section id="aba-complementos" class="aba-admin" style="display:none;">
-    <h2>➕ Complementos</h2>
-    <p>Gerenciamento dos adicionais.</p>
-  </section>
-
-  <section id="aba-avaliacoes" class="aba-admin" style="display:none;">
-    <h2>⭐ Avaliações</h2>
-    <p>Avaliações dos clientes.</p>
-  </section>
-
-  <section id="aba-desempenho" class="aba-admin" style="display:none;">
-    <h2>📊 Desempenho</h2>
-    <p>Relatórios da BRAZA BOA.</p>
-  </section>
-
-  <section id="aba-configuracoes" class="aba-admin" style="display:none;">
-    <h2>⚙️ Configurações</h2>
-    <p>Configurações da loja.</p>
-  </section>
-
-  </div>
 </div>
-
 </div>
 
 <script>
-const SUPABASE_URL =
-  "https://rufwhwgvybwckzdcgegt.supabase.co";
-
-// COLE A MESMA PUBLISHABLE KEY DO ENTREGA.HTML
+const SUPABASE_URL = "https://rufwhwgvybwckzdcgegt.supabase.co";
 const SUPABASE_KEY = "sb_publishable_-E2tR_0AMVIzGv7JBiGtNw_RVab7vt4";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
 const EMAIL_ADMIN = "acodedigitalbrasil@gmail.com";
-
+const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const login = document.getElementById("login");
 const painel = document.getElementById("painel");
 const mensagem = document.getElementById("mensagem");
 const lista = document.getElementById("listaPedidos");
+const nomesStatus = {awaiting_payment:"Pedido recebido",pending:"Pedido recebido",confirmed:"Pedido confirmado",preparing:"Em preparo",out_for_delivery:"Saiu para entrega",delivered:"Entregue"};
 
-const nomesStatus = {
-  awaiting_payment: "Pedido recebido",
-  pending: "Pedido recebido",
-  confirmed: "Pedido confirmado",
-  preparing: "Em preparo",
-  out_for_delivery: "Saiu para entrega",
-  delivered: "Entregue"
-};
+function escapar(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
+function dinheiro(v){return Number(v||0).toLocaleString("pt-BR",{style:"currency",currency:"BRL"});}
+function dataHora(v){return v?new Date(v).toLocaleString("pt-BR"):"—";}
+function urlImagem(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
+function erroTela(el,erro){el.textContent="Erro: "+(erro?.message||erro);}
 
-function escapar(valor) {
-  return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  })[caractere]);
+async function verificarLogin(){
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error||!data.session)return;
+  const email=(data.session.user.email||"").toLowerCase();
+  if(email!==EMAIL_ADMIN){await supabaseClient.auth.signOut();mensagem.textContent="Acesso não autorizado.";return;}
+  login.style.display="none";painel.style.display="block";
+  document.getElementById("usuario").textContent="Administrador: "+email;
+  abrirAba("inicio");
 }
-
-function dinheiro(valor) {
-  return Number(valor || 0).toLocaleString("pt-BR", {
-    style: "currency",
-    currency: "BRL"
-  });
-}
-
-  // CARREGAR CATEGORIAS
-async function carregarCategorias() {
-  const campo = document.getElementById("produtoCategoria");
-
-  campo.innerHTML = '<option value="">Carregando...</option>';
-
-  const { data, error } = await supabaseClient
-    .from("categories")
-    .select("id, name")
-    .eq("is_active", true)
-    .order("sort_order");
-
-  if (error) {
-    campo.innerHTML = '<option value="">Erro ao carregar categorias</option>';
-    alert("Erro: " + error.message);
-    return;
-  }
-
-  campo.innerHTML = '<option value="">Selecione uma categoria</option>';
-
-  (data || []).forEach(categoria => {
-    const option = document.createElement("option");
-    option.value = categoria.id;
-    option.textContent = categoria.name;
-    campo.appendChild(option);
-  });
-      }
-
-// SALVAR PRODUTO
-async function salvarProduto() {
-  const nome = document.getElementById("produtoNome").value.trim();
-  const descricao = document.getElementById("produtoDescricao").value.trim();
-  const preco = Number(
-    document.getElementById("produtoPreco").value.replace(",", ".")
-  );
-  const categoria = document.getElementById("produtoCategoria").value;
-  const foto = document.getElementById("produtoFoto").value.trim();
-
-  if (!nome || !categoria || !preco || preco <= 0) {
-    alert("Preencha o nome, a categoria e um preço válido.");
-    return;
-  }
-
-  const { error } = await supabaseClient
-    .from("products")
-    .insert([{
-      name: nome,
-      description: descricao,
-      price: preco,
-      category_id: categoria,
-      image_url: foto || null,
-      stock_quantity: 0,
-      is_active: true,
-      is_available: true,
-      sort_order: 1
-    }]);
-
-  if (error) {
-    alert("Erro ao cadastrar produto: " + error.message);
-    return;
-  }
-
-  alert("Produto cadastrado com sucesso!");
-
-  document.getElementById("produtoNome").value = "";
-  document.getElementById("produtoDescricao").value = "";
-  document.getElementById("produtoPreco").value = "";
-  document.getElementById("produtoCategoria").value = "";
-  document.getElementById("produtoFoto").value = "";
-                                                          }
-  
-// CARREGAR RESUMO DA LOJA
-async function carregarResumo() {
-
-  const { data: pedidos, error } = await supabaseClient
-    .from("orders")
-    .select("total, order_status");
-
-  if (error) {
-    console.log("Erro ao carregar resumo:", error.message);
-    return;
-  }
-
-  const listaPedidos = pedidos || [];
-
-  const totalPedidos = listaPedidos.length;
-
-  const faturamento = listaPedidos
-    .filter(p => p.order_status === "delivered")
-    .reduce((soma, p) => soma + Number(p.total || 0), 0);
-
-  const emPreparo = listaPedidos.filter(
-    p => p.order_status === "preparing"
-  ).length;
-
-  const entregues = listaPedidos.filter(
-    p => p.order_status === "delivered"
-  ).length;
-
-  document.getElementById("totalPedidos").textContent = totalPedidos;
-  document.getElementById("faturamento").textContent = dinheiro(faturamento);
-  document.getElementById("pedidosPreparo").textContent = emPreparo;
-  document.getElementById("pedidosEntregues").textContent = entregues;
-    }
-  
-// LOGIN
-document.getElementById("btnLogin").onclick = async function() {
-  mensagem.textContent = "Verificando acesso...";
-
-  const email = document.getElementById("email").value.trim();
-  const senha = document.getElementById("senha").value;
-
-  if (email.toLowerCase() !== EMAIL_ADMIN) {
-    mensagem.textContent = "E-mail não autorizado.";
-    return;
-  }
-
-  const { error } = await supabaseClient.auth.signInWithPassword({
-    email,
-    password: senha
-  });
-
-  if (error) {
-    mensagem.textContent = "Erro: " + error.message;
-    return;
-  }
-
+document.getElementById("btnLogin").onclick=async()=>{
+  mensagem.textContent="Verificando acesso...";
+  const email=document.getElementById("email").value.trim().toLowerCase();
+  const senha=document.getElementById("senha").value;
+  if(email!==EMAIL_ADMIN){mensagem.textContent="E-mail não autorizado.";return;}
+  const {error}=await supabaseClient.auth.signInWithPassword({email,password:senha});
+  if(error){mensagem.textContent="Erro: "+error.message;return;}
   await verificarLogin();
 };
+document.getElementById("btnSair").onclick=async()=>{await supabaseClient.auth.signOut();location.reload();};
+document.getElementById("btnAtualizar").onclick=async()=>{await carregarPedidos();await carregarResumo();};
 
-// VERIFICAR LOGIN
-async function verificarLogin() {
-  const { data, error } = await supabaseClient.auth.getSession();
-
-  if (error || !data.session) return;
-
-  const email = data.session.user.email;
-
-  if (email.toLowerCase() !== EMAIL_ADMIN) {
-    await supabaseClient.auth.signOut();
-    mensagem.textContent = "Acesso não autorizado.";
-    return;
-  }
-
-  login.style.display = "none";
-  painel.style.display = "block";
-
-  document.getElementById("usuario").textContent =
-    "Administrador: " + email;
-  carregarResumo();
+function abrirAba(nome){
+  document.querySelectorAll(".aba-admin").forEach(a=>a.style.display="none");
+  document.querySelectorAll(".menu-admin button").forEach(b=>b.classList.toggle("ativo",b.dataset.aba===nome));
+  const sec=document.getElementById("aba-"+nome);if(sec)sec.style.display="block";
+  const acoes={inicio:carregarResumo,pedidos:carregarPedidos,cardapio:async()=>{await carregarCategorias();await carregarProdutos();},complementos:carregarComplementos,avaliacoes:carregarAvaliacoes,desempenho:carregarDesempenho,configuracoes:carregarConfiguracoes};
+  if(acoes[nome])acoes[nome]();
 }
 
-// SAIR
-document.getElementById("btnSair").onclick = async function() {
-  await supabaseClient.auth.signOut();
-  location.reload();
-};
+async function carregarResumo(){
+  const {data,error}=await supabaseClient.from("orders").select("id,total,order_status,created_at").order("created_at",{ascending:false});
+  if(error){console.error(error);return;}
+  const ps=data||[],entregues=ps.filter(p=>p.order_status==="delivered");
+  const fat=entregues.reduce((s,p)=>s+Number(p.total||0),0);
+  document.getElementById("totalPedidos").textContent=ps.length;
+  document.getElementById("faturamento").textContent=dinheiro(fat);
+  document.getElementById("pedidosPreparo").textContent=ps.filter(p=>p.order_status==="preparing").length;
+  document.getElementById("pedidosEntregues").textContent=entregues.length;
+  document.getElementById("ultimosPedidos").innerHTML=ps.slice(0,5).map(p=>`<div class="item">Pedido #${escapar(p.id)} — ${dinheiro(p.total)} — ${escapar(nomesStatus[p.order_status]||p.order_status)} <small>${dataHora(p.created_at)}</small></div>`).join("")||"Nenhum pedido encontrado.";
+}
 
-document.getElementById("btnAtualizar").onclick = carregarPedidos;
-
-// CARREGAR PEDIDOS
-async function carregarPedidos() {
-  lista.innerHTML = "<p>Carregando pedidos...</p>";
-
-  const { data: pedidos, error } = await supabaseClient
-    .from("orders")
-    .select("*")
-    .order("created_at", { ascending: false });
-
-  if (error) {
-    lista.textContent = "Erro ao buscar pedidos: " + error.message;
-    return;
-  }
-
-  if (!pedidos || pedidos.length === 0) {
-    lista.innerHTML = "<p>Nenhum pedido encontrado.</p>";
-    return;
-  }
-
-  const { data: itens, error: erroItens } = await supabaseClient
-    .from("order_items")
-    .select("*");
-
-  if (erroItens) {
-    lista.textContent = "Erro ao buscar produtos: " + erroItens.message;
-    return;
-  }
-
-  lista.innerHTML = "";
-
-  pedidos.forEach(pedido => {
-    const status = pedido.order_status || "pending";
-
-    const itensPedido = (itens || []).filter(
-      item => item.order_id === pedido.id
-    );
-
-    const produtos = itensPedido.map(item => {
-  const adicionais = Array.isArray(item.complements)
-    ? item.complements
-    : [];
-
-  const totalAdicionais = adicionais.reduce(
-    (soma, c) => soma + Number(c.price || 0), 0
-  );
-
-  const quantidade = Number(item.quantity || 1);
-  const precoBase = Number(item.unit_price || 0);
-  const totalItem = quantidade * (precoBase + totalAdicionais);
-
-  const listaAdicionais = adicionais.length
-    ? adicionais.map(c => `
-        <div style="color:#facc15;font-size:14px;margin-left:15px;">
-          + ${escapar(c.name)} — ${dinheiro(c.price)}
-        </div>
-      `).join("")
-    : `<small style="margin-left:15px;">Sem adicionais</small>`;
-
-  return `
-    <div style="margin-bottom:15px;">
-      <p>
-        <b>${quantidade}x ${escapar(item.product_name)}</b>
-        — ${dinheiro(precoBase)}
-      </p>
-
-      ${listaAdicionais}
-
-      <p style="text-align:right;color:#4ade80;">
-        Total do item: ${dinheiro(totalItem)}
-      </p>
-    </div>
-  `;
-}).join("");
-
-    let proximoStatus = null;
-    let textoBotao = "";
-
-    if (status === "awaiting_payment" ||
-        status === "pending" ||
-        status === "confirmed") {
-      proximoStatus = "preparing";
-      textoBotao = "ACEITAR PEDIDO / INICIAR PREPARO";
-    } else if (status === "preparing") {
-      proximoStatus = "out_for_delivery";
-      textoBotao = "SAIU PARA ENTREGA";
-    } else if (status === "out_for_delivery") {
-      proximoStatus = "delivered";
-      textoBotao = "MARCAR COMO ENTREGUE";
-    }
-
-    const card = document.createElement("div");
-    card.className = "card";
-
-    card.innerHTML = `
-      <h2>Pedido #${escapar(pedido.id)}</h2>
-
-      <p><b>Cliente:</b> ${escapar(pedido.customer_name)}</p>
-      <p><b>WhatsApp:</b> ${escapar(pedido.customer_phone)}</p>
-
-      <p><b>Endereço:</b>
-        ${escapar(pedido.street)},
-        ${escapar(pedido.house_number)}
-      </p>
-
-      <p><b>Complemento:</b>
-        ${escapar(pedido.complement || "Não informado")}
-      </p>
-
-      <p><b>Pagamento:</b>
-        ${escapar(pedido.payment_method)}
-      </p>
-
-      <div class="linha">
-        <h3>🛒 Produtos</h3>
-        ${produtos || "<p>Sem itens cadastrados.</p>"}
-      </div>
-
-      <h3>Total: ${dinheiro(pedido.total)}</h3>
-
-      <p class="status">
-        STATUS: ${escapar(nomesStatus[status] || status)}
-      </p>
-
-      ${
-        proximoStatus
-          ? `<button class="acao"> ${textoBotao} </button>`
-          : `<p>✓ Pedido finalizado.</p>`
-      }
-    `;
-
-    if (proximoStatus) {
-      card.querySelector("button").onclick = () =>
-        atualizarStatus(pedido.id, proximoStatus);
-    }
-
-    lista.appendChild(card);
+async function carregarPedidos(){
+  lista.innerHTML="Carregando pedidos...";
+  const {data:pedidos,error}=await supabaseClient.from("orders").select("*").order("created_at",{ascending:false});
+  if(error){erroTela(lista,error);return;}
+  if(!pedidos?.length){lista.textContent="Nenhum pedido encontrado.";return;}
+  const {data:itens,error:erroItens}=await supabaseClient.from("order_items").select("*");
+  if(erroItens){erroTela(lista,erroItens);return;}
+  lista.innerHTML="";
+  pedidos.forEach(p=>{
+    const status=p.order_status||"pending";
+    const itensPedido=(itens||[]).filter(i=>i.order_id===p.id);
+    const produtos=itensPedido.map(i=>{
+      const adds=Array.isArray(i.complements)?i.complements:[];
+      const somaAdds=adds.reduce((s,c)=>s+Number(c.price||0),0);
+      const qtd=Number(i.quantity||1),base=Number(i.unit_price||0);
+      return `<div class="item"><b>${qtd}x ${escapar(i.product_name)}</b> — ${dinheiro(base)} ${adds.map(c=>`<div class="muted">+ ${escapar(c.name)} — ${dinheiro(c.price)}</div>`).join("")}<div style="text-align:right;color:#4ade80">Total do item: ${dinheiro(qtd*(base+somaAdds))}</div></div>`;
+    }).join("");
+    let prox=status==="awaiting_payment"||status==="pending"||status==="confirmed"?"preparing":status==="preparing"?"out_for_delivery":status==="out_for_delivery"?"delivered":null;
+    let txt=prox==="preparing"?"ACEITAR PEDIDO / INICIAR PREPARO":prox==="out_for_delivery"?"SAIU PARA ENTREGA":"MARCAR COMO ENTREGUE";
+    const c=document.createElement("div");c.className="card";
+    c.innerHTML=`<h3>Pedido #${escapar(p.id)}</h3>
+      <p><b>Data:</b> ${dataHora(p.created_at)}</p>
+      <p><b>Cliente:</b> ${escapar(p.customer_name)}</p>
+      <p><b>WhatsApp:</b> ${escapar(p.customer_phone)}</p>
+      <p><b>Endereço:</b> ${escapar(p.street)}, ${escapar(p.house_number)}</p>
+      <p><b>Complemento:</b> ${escapar(p.complement||"Não informado")}</p>
+      <p><b>Pagamento:</b> ${escapar(p.payment_method)}</p>
+      <div class="linha"><b>Produtos</b>${produtos||"<p>Sem itens cadastrados.</p>"}</div>
+      <h3>Total: ${dinheiro(p.total)}</h3><p class="status">STATUS: ${escapar(nomesStatus[status]||status)}</p>
+      ${prox?'<button class="good"> '+txt+' </button>':'<p>Pedido finalizado.</p>'}`;
+    if(prox)c.querySelector("button").onclick=()=>atualizarStatus(p.id,prox);
+    lista.appendChild(c);
   });
 }
-
-// ATUALIZAR STATUS
-async function atualizarStatus(id, novoStatus) {
-  const confirmar = confirm(
-    "Deseja alterar o status para: " +
-    (nomesStatus[novoStatus] || novoStatus) + "?"
-  );
-
-  if (!confirmar) return;
-
-  const { error } = await supabaseClient
-    .from("orders")
-    .update({ order_status: novoStatus })
-    .eq("id", id);
-
-  if (error) {
-    alert("Erro ao atualizar pedido: " + error.message);
-    return;
-  }
-
-  alert("Status atualizado com sucesso!");
-  carregarPedidos();
+async function atualizarStatus(id,novo){
+  if(!confirm("Deseja alterar o status para: "+(nomesStatus[novo]||novo)+"?"))return;
+  const {error}=await supabaseClient.from("orders").update({order_status:novo}).eq("id",id);
+  if(error){alert("Erro ao atualizar pedido: "+error.message);return;}
+  alert("Status atualizado com sucesso.");await carregarPedidos();await carregarResumo();
 }
-// NAVEGAÇÃO ENTRE AS ABAS
-function abrirAba(nome) {
-  document.querySelectorAll(".aba-admin").forEach(aba => {
-    aba.style.display = "none";
-  });
 
-  const selecionada = document.getElementById("aba-" + nome);
+async function carregarCategorias(){
+  const campo=document.getElementById("produtoCategoria");
+  const {data,error}=await supabaseClient.from("categories").select("id,name").eq("is_active",true).order("sort_order");
+  if(error){campo.innerHTML='<option value="">Erro ao carregar categorias</option>';console.error(error);return;}
+  campo.innerHTML='<option value="">Selecione uma categoria</option>';
+  (data||[]).forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;campo.appendChild(o);});
+}
+function limparFormProduto(){
+  ["produtoId","produtoNome","produtoPreco","produtoDescricao","produtoFoto"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("produtoCategoria").value="";
+  document.getElementById("produtoEstoque").value="0";
+  document.getElementById("produtoDisponivel").checked=true;
+  document.getElementById("tituloFormProduto").textContent="Cadastrar produto";
+}
+async function salvarProduto(){
+  const id=document.getElementById("produtoId").value;
+  const nome=document.getElementById("produtoNome").value.trim();
+  const descricao=document.getElementById("produtoDescricao").value.trim();
+  const preco=Number(document.getElementById("produtoPreco").value.replace(",","."));
+  const categoria=document.getElementById("produtoCategoria").value;
+  const foto=document.getElementById("produtoFoto").value.trim();
+  const estoque=Math.max(0,Number(document.getElementById("produtoEstoque").value||0));
+  const disponivel=document.getElementById("produtoDisponivel").checked;
+  if(!nome||!categoria||!Number.isFinite(preco)||preco<=0){alert("Preencha nome, categoria e preço válido.");return;}
+  const registro={name:nome,description:descricao,price:preco,category_id:categoria,image_url:foto||null,stock_quantity:estoque,is_active:true,is_available:disponivel};
+  const req=id?supabaseClient.from("products").update(registro).eq("id",id):supabaseClient.from("products").insert([registro]);
+  const {error}=await req;
+  if(error){alert("Erro ao salvar produto: "+error.message);return;}
+  alert(id?"Produto atualizado.":"Produto cadastrado.");
+  limparFormProduto();await carregarProdutos();
+}
+async function carregarProdutos(){
+  const el=document.getElementById("listaProdutos");el.textContent="Carregando produtos...";
+  const [{data:ps,error},{data:cs}]=await Promise.all([
+    supabaseClient.from("products").select("*").order("sort_order").order("name"),
+    supabaseClient.from("categories").select("id,name")
+  ]);
+  if(error){erroTela(el,error);return;}
+  const cats=Object.fromEntries((cs||[]).map(c=>[c.id,c.name]));
+  if(!ps?.length){el.textContent="Nenhum produto cadastrado.";return;}
+  el.innerHTML=ps.map(p=>{
+    const img=urlImagem(p.image_url);
+    return `<div class="item">${img?`<img class="preview" src="${escapar(img)}" alt="">`:""}
+      <b>${escapar(p.name)}</b><div>${dinheiro(p.price)} · ${escapar(cats[p.category_id]||"Sem categoria")}</div>
+      <small>${escapar(p.description||"Sem descrição")} · Estoque: ${Number(p.stock_quantity||0)}</small>
+      <p><span class="pill">${p.is_active?"Ativo":"Inativo"}</span> <span class="pill">${p.is_available?"Disponível":"Indisponível"}</span></p>
+      <button onclick="editarProduto('${p.id}')">EDITAR</button>
+      <button class="warn" onclick="alternarProduto('${p.id}',${!p.is_available})">${p.is_available?"MARCAR INDISPONÍVEL":"MARCAR DISPONÍVEL"}</button>
+      <button class="sec" onclick="ativarProduto('${p.id}',${!p.is_active})">${p.is_active?"DESATIVAR":"ATIVAR"}</button>
+      <button class="danger" onclick="excluirProduto('${p.id}')">EXCLUIR</button></div>`;
+  }).join("");
+}
+async function editarProduto(id){
+  const {data,error}=await supabaseClient.from("products").select("*").eq("id",id).single();
+  if(error){alert(error.message);return;}
+  document.getElementById("produtoId").value=data.id;document.getElementById("produtoNome").value=data.name||"";
+  document.getElementById("produtoDescricao").value=data.description||"";document.getElementById("produtoPreco").value=data.price;
+  document.getElementById("produtoCategoria").value=data.category_id||"";document.getElementById("produtoFoto").value=data.image_url||"";
+  document.getElementById("produtoEstoque").value=data.stock_quantity||0;document.getElementById("produtoDisponivel").checked=!!data.is_available;
+  document.getElementById("tituloFormProduto").textContent="Editar produto";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+async function alternarProduto(id,valor){
+  const {error}=await supabaseClient.from("products").update({is_available:valor}).eq("id",id);
+  if(error){alert(error.message);return;}await carregarProdutos();
+}
+async function ativarProduto(id,valor){
+  const {error}=await supabaseClient.from("products").update({is_active:valor}).eq("id",id);
+  if(error){alert(error.message);return;}await carregarProdutos();
+}
+async function excluirProduto(id){
+  if(!confirm("Excluir este produto? Esta ação não poderá ser desfeita."))return;
+  const {error}=await supabaseClient.from("products").delete().eq("id",id);
+  if(error){alert("Não foi possível excluir. Se o produto já aparece em pedidos, prefira desativá-lo. "+error.message);return;}
+  await carregarProdutos();
+}
 
-  if (selecionada) {
-    selecionada.style.display = "block";
-  }
+function limparFormComplemento(){
+  ["complementoId","complementoNome","complementoPreco","complementoDescricao","complementoFoto"].forEach(id=>document.getElementById(id).value="");
+  document.getElementById("complementoOrdem").value="1";document.getElementById("complementoAtivo").checked=true;
+  document.getElementById("tituloFormComplemento").textContent="Cadastrar complemento";
+}
+async function salvarComplemento(){
+  const id=document.getElementById("complementoId").value;
+  const nome=document.getElementById("complementoNome").value.trim();
+  const preco=Number(document.getElementById("complementoPreco").value.replace(",","."));
+  if(!nome||!Number.isFinite(preco)||preco<=0){alert("Informe nome e preço válido.");return;}
+  const dados={name:nome,price:preco,description:document.getElementById("complementoDescricao").value.trim(),image_url:document.getElementById("complementoFoto").value.trim()||null,sort_order:Number(document.getElementById("complementoOrdem").value||0),is_active:document.getElementById("complementoAtivo").checked};
+  const req=id?supabaseClient.from("complements").update(dados).eq("id",id):supabaseClient.from("complements").insert([dados]);
+  const {error}=await req;if(error){alert("Erro ao salvar complemento: "+error.message);return;}
+  alert(id?"Complemento atualizado.":"Complemento cadastrado.");limparFormComplemento();await carregarComplementos();
+}
+async function carregarComplementos(){
+  const el=document.getElementById("listaComplementos");el.textContent="Carregando...";
+  const {data,error}=await supabaseClient.from("complements").select("*").order("sort_order");
+  if(error){erroTela(el,error);return;}if(!data?.length){el.textContent="Nenhum complemento cadastrado.";return;}
+  el.innerHTML=data.map(c=>`<div class="item"><b>${escapar(c.name)}</b> — ${dinheiro(c.price)}<p><small>${escapar(c.description||"Sem descrição")}</small></p><span class="pill">${c.is_active?"Ativo":"Inativo"}</span><p>
+    <button onclick="editarComplemento('${c.id}')">EDITAR</button>
+    <button class="sec" onclick="alternarComplemento('${c.id}',${!c.is_active})">${c.is_active?"DESATIVAR":"ATIVAR"}</button>
+    <button class="danger" onclick="excluirComplemento('${c.id}')">EXCLUIR</button></p></div>`).join("");
+}
+async function editarComplemento(id){
+  const {data,error}=await supabaseClient.from("complements").select("*").eq("id",id).single();if(error){alert(error.message);return;}
+  document.getElementById("complementoId").value=data.id;document.getElementById("complementoNome").value=data.name||"";
+  document.getElementById("complementoPreco").value=data.price;document.getElementById("complementoDescricao").value=data.description||"";
+  document.getElementById("complementoFoto").value=data.image_url||"";document.getElementById("complementoOrdem").value=data.sort_order||0;
+  document.getElementById("complementoAtivo").checked=!!data.is_active;document.getElementById("tituloFormComplemento").textContent="Editar complemento";
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+async function alternarComplemento(id,valor){
+  const {error}=await supabaseClient.from("complements").update({is_active:valor}).eq("id",id);
+  if(error){alert(error.message);return;}await carregarComplementos();
+}
+async function excluirComplemento(id){
+  if(!confirm("Excluir este complemento?"))return;
+  const {error}=await supabaseClient.from("complements").delete().eq("id",id);
+  if(error){alert("Não foi possível excluir. "+error.message);return;}await carregarComplementos();
+}
 
-  if (nome === "pedidos") {
-    carregarPedidos();
-  }
-  if (nome === "cardapio") {
-  carregarCategorias();
-  }
+async function carregarAvaliacoes(){
+  const el=document.getElementById("listaAvaliacoes");el.textContent="Carregando avaliações...";
+  const {data,error}=await supabaseClient.from("reviews").select("order_id,stars,comment,created_at").order("created_at",{ascending:false});
+  if(error){erroTela(el,error);return;}if(!data?.length){el.textContent="Ainda não existem avaliações.";return;}
+  el.innerHTML=data.map(r=>`<div class="item"><b>${"★".repeat(Math.max(0,Math.min(5,Number(r.stars)||0)))}${"☆".repeat(5-Math.max(0,Math.min(5,Number(r.stars)||0)))}</b><p>${escapar(r.comment||"Sem comentário")}</p><small>Pedido: ${escapar(r.order_id)} · ${dataHora(r.created_at)}</small></div>`).join("");
+}
+async function carregarDesempenho(){
+  const [{data:pedidos,error:e1},{data:itens,error:e2},{data:reviews,error:e3}]=await Promise.all([
+    supabaseClient.from("orders").select("total,order_status"),
+    supabaseClient.from("order_items").select("product_name,quantity,unit_price"),
+    supabaseClient.from("reviews").select("stars")
+  ]);
+  if(e1||e2||e3){console.error(e1||e2||e3);document.getElementById("maisVendidos").textContent="Não foi possível carregar todos os dados. Verifique as permissões das tabelas.";return;}
+  const entregues=(pedidos||[]).filter(p=>p.order_status==="delivered");
+  const fat=entregues.reduce((s,p)=>s+Number(p.total||0),0);
+  document.getElementById("desempenhoPedidos").textContent=entregues.length;
+  document.getElementById("desempenhoFaturamento").textContent=dinheiro(fat);
+  document.getElementById("ticketMedio").textContent=dinheiro(entregues.length?fat/entregues.length:0);
+  const notas=(reviews||[]).map(r=>Number(r.stars)).filter(n=>n>=1&&n<=5);
+  document.getElementById("mediaAvaliacoes").textContent=notas.length?(notas.reduce((a,b)=>a+b,0)/notas.length).toFixed(1)+"/5":"—";
+  const ranking={};(itens||[]).forEach(i=>{const n=i.product_name||"Produto";ranking[n]=(ranking[n]||0)+Number(i.quantity||0);});
+  const top=Object.entries(ranking).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  document.getElementById("maisVendidos").innerHTML=top.length?`<div class="tabela-wrap"><table><thead><tr><th>Produto</th><th>Unidades</th></tr></thead><tbody>${top.map(([n,q])=>`<tr><td>${escapar(n)}</td><td>${q}</td></tr>`).join("")}</tbody></table></div>`:"Ainda não há itens vendidos.";
+}
+
+async function carregarConfiguracoes(){
+  const {data,error}=await supabaseClient.from("store_settings").select("*").eq("id",1).maybeSingle();
+  if(error){document.getElementById("mensagemConfig").textContent="Erro ao carregar configurações: "+error.message;return;}
+  if(!data)return;
+  document.getElementById("lojaAberta").checked=!!data.store_open;
+  document.getElementById("horaAbertura").value=data.opening_time||"17:00";
+  document.getElementById("horaFechamento").value=data.closing_time||"23:00";
+  document.getElementById("taxaBase").value=data.base_delivery_fee??5;
+  document.getElementById("taxaKm").value=data.extra_per_km??2;
+  document.getElementById("distanciaMaxima").value=data.max_delivery_km??15;
+}
+async function salvarConfiguracoes(){
+  const dados={id:1,store_open:document.getElementById("lojaAberta").checked,opening_time:document.getElementById("horaAbertura").value,closing_time:document.getElementById("horaFechamento").value,base_delivery_fee:Number(document.getElementById("taxaBase").value),extra_per_km:Number(document.getElementById("taxaKm").value),max_delivery_km:Number(document.getElementById("distanciaMaxima").value),updated_at:new Date().toISOString()};
+  if(!dados.opening_time||!dados.closing_time||dados.base_delivery_fee<0||dados.extra_per_km<0||dados.max_delivery_km<=0){alert("Confira os horários e valores informados.");return;}
+  const {error}=await supabaseClient.from("store_settings").upsert(dados);
+  const msg=document.getElementById("mensagemConfig");
+  if(error){msg.textContent="Erro ao salvar: "+error.message;return;}
+  msg.textContent="Configurações salvas no banco de dados.";
 }
 verificarLogin();
 </script>
-
 </body>
 </html>
