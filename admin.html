@@ -80,6 +80,31 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;bord
   </section>
 
   <section id="aba-cardapio" class="aba-admin">
+    <div class="card">
+  <h3>Gerenciar categorias</h3>
+
+  <input type="hidden" id="categoriaId">
+
+  <label>Nome da categoria</label>
+  <input id="categoriaNome" placeholder="Ex.: Bebidas">
+
+  <label>Ordem de exibição</label>
+  <input id="categoriaOrdem" type="number" min="0" value="1">
+
+  <label>
+    <input id="categoriaAtiva" type="checkbox" checked
+      style="display:inline;width:auto;margin-right:8px">
+    Categoria ativa
+  </label>
+
+  <button onclick="salvarCategoria()">SALVAR CATEGORIA</button>
+  <button class="sec" onclick="limparFormCategoria()">CANCELAR E LIMPAR</button>
+
+  <div class="linha">
+    <h3>Categorias cadastradas</h3>
+    <div id="listaCategorias">Carregando categorias...</div>
+  </div>
+    </div>
     <h2>Gerenciamento do cardápio</h2>
     <div class="card">
       <h3 id="tituloFormProduto">Cadastrar produto</h3>
@@ -195,7 +220,11 @@ function abrirAba(nome){
   document.querySelectorAll(".aba-admin").forEach(a=>a.style.display="none");
   document.querySelectorAll(".menu-admin button").forEach(b=>b.classList.toggle("ativo",b.dataset.aba===nome));
   const sec=document.getElementById("aba-"+nome);if(sec)sec.style.display="block";
-  const acoes={inicio:carregarResumo,pedidos:carregarPedidos,cardapio:async()=>{await carregarCategorias();await carregarProdutos();},complementos:carregarComplementos,avaliacoes:carregarAvaliacoes,desempenho:carregarDesempenho,configuracoes:carregarConfiguracoes};
+  const acoes={inicio:carregarResumo,pedidos:carregarPedidos,cardapio:async()=>{
+  await carregarCategorias();
+  await carregarListaCategorias();
+  await carregarProdutos();
+},complementos:carregarComplementos,avaliacoes:carregarAvaliacoes,desempenho:carregarDesempenho,configuracoes:carregarConfiguracoes};
   if(acoes[nome])acoes[nome]();
 }
 
@@ -252,6 +281,115 @@ async function atualizarStatus(id,novo){
   alert("Status atualizado com sucesso.");await carregarPedidos();await carregarResumo();
 }
 
+function limparFormCategoria(){
+  document.getElementById("categoriaId").value="";
+  document.getElementById("categoriaNome").value="";
+  document.getElementById("categoriaOrdem").value="1";
+  document.getElementById("categoriaAtiva").checked=true;
+}
+
+async function salvarCategoria(){
+  const id=document.getElementById("categoriaId").value;
+  const nome=document.getElementById("categoriaNome").value.trim();
+  const ordem=Number(document.getElementById("categoriaOrdem").value||0);
+  const ativa=document.getElementById("categoriaAtiva").checked;
+
+  if(!nome){
+    alert("Informe o nome da categoria.");
+    return;
+  }
+
+  const dados={
+    name:nome,
+    sort_order:ordem,
+    is_active:ativa
+  };
+
+  const req=id
+    ?supabaseClient.from("categories").update(dados).eq("id",id)
+    :supabaseClient.from("categories").insert([dados]);
+
+  const {error}=await req;
+
+  if(error){
+    alert("Erro ao salvar categoria: "+error.message);
+    return;
+  }
+
+  alert(id?"Categoria atualizada!":"Categoria cadastrada!");
+  limparFormCategoria();
+  await carregarListaCategorias();
+  await carregarCategorias();
+}
+
+async function carregarListaCategorias(){
+  const el=document.getElementById("listaCategorias");
+  el.textContent="Carregando categorias...";
+
+  const {data,error}=await supabaseClient
+    .from("categories")
+    .select("*")
+    .order("sort_order");
+
+  if(error){
+    erroTela(el,error);
+    return;
+  }
+
+  if(!data?.length){
+    el.textContent="Nenhuma categoria cadastrada.";
+    return;
+  }
+
+  el.innerHTML=data.map(c=>`
+    <div class="item">
+      <b>${escapar(c.name)}</b>
+      <p>
+        <span class="pill">${c.is_active?"Ativa":"Inativa"}</span>
+      </p>
+      <button onclick="editarCategoria('${c.id}')">EDITAR</button>
+      <button class="sec" onclick="alternarCategoria('${c.id}',${!c.is_active})">
+        ${c.is_active?"DESATIVAR":"ATIVAR"}
+      </button>
+    </div>
+  `).join("");
+}
+
+async function editarCategoria(id){
+  const {data,error}=await supabaseClient
+    .from("categories")
+    .select("*")
+    .eq("id",id)
+    .single();
+
+  if(error){
+    alert(error.message);
+    return;
+  }
+
+  document.getElementById("categoriaId").value=data.id;
+  document.getElementById("categoriaNome").value=data.name||"";
+  document.getElementById("categoriaOrdem").value=data.sort_order||0;
+  document.getElementById("categoriaAtiva").checked=!!data.is_active;
+
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+async function alternarCategoria(id,valor){
+  const {error}=await supabaseClient
+    .from("categories")
+    .update({is_active:valor})
+    .eq("id",id);
+
+  if(error){
+    alert("Erro ao atualizar categoria: "+error.message);
+    return;
+  }
+
+  await carregarListaCategorias();
+  await carregarCategorias();
+}
+  
 async function carregarCategorias(){
   const campo=document.getElementById("produtoCategoria");
   const {data,error}=await supabaseClient.from("categories").select("id,name").eq("is_active",true).order("sort_order");
