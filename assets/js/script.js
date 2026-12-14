@@ -16,7 +16,10 @@ let complementosSelecionados = [];
 const secoesCardapio = {
   "Jantinha": "lista-jantinha",
   "Jantinha Completa": "lista-jantinha-completa",
-  "Espetinhos": "lista-espetinho"
+  "Espetinhos": "lista-espetinho",
+  "Bebidas": "lista-bebidas",
+  "Sobremesas": "lista-sobremesas",
+  "Novidades": "lista-novidades"
 };
 
 // CARREGAR COMPLEMENTOS DO SUPABASE
