@@ -517,20 +517,55 @@ async function carregarAvaliacoes(){
 }
 async function carregarDesempenho(){
   const [{data:pedidos,error:e1},{data:itens,error:e2},{data:reviews,error:e3}]=await Promise.all([
-    supabaseClient.from("orders").select("total,order_status"),
-    supabaseClient.from("order_items").select("product_name,quantity,unit_price"),
+    supabaseClient.from("orders").select("id,total,order_status,created_at"),
+    supabaseClient.from("order_items").select("order_id,product_name,quantity,unit_price"),
     supabaseClient.from("reviews").select("stars")
   ]);
   if(e1||e2||e3){console.error(e1||e2||e3);document.getElementById("maisVendidos").textContent="Não foi possível carregar todos os dados. Verifique as permissões das tabelas.";return;}
-  const entregues=(pedidos||[]).filter(p=>p.order_status==="delivered");
-  const fat=entregues.reduce((s,p)=>s+Number(p.total||0),0);
-  document.getElementById("desempenhoPedidos").textContent=entregues.length;
-  document.getElementById("desempenhoFaturamento").textContent=dinheiro(fat);
-  document.getElementById("ticketMedio").textContent=dinheiro(entregues.length?fat/entregues.length:0);
+  const agora = new Date();
+const inicioSemana = new Date(agora);
+inicioSemana.setHours(0,0,0,0);
+
+const diaSemana = (inicioSemana.getDay() + 6) % 7;
+inicioSemana.setDate(inicioSemana.getDate() - diaSemana);
+
+const fimSemana = new Date(inicioSemana);
+fimSemana.setDate(fimSemana.getDate() + 7);
+
+const entregues = (pedidos || []).filter(p => {
+  const data = new Date(p.created_at);
+  return p.order_status === "delivered" &&
+    data >= inicioSemana &&
+    data < fimSemana;
+});
+
+const fat = entregues.reduce(
+  (s,p) => s + Number(p.total || 0), 0
+);
+
+document.getElementById("desempenhoPedidos").textContent = entregues.length;
+document.getElementById("desempenhoFaturamento").textContent = dinheiro(fat);
+
+document.getElementById("ticketMedio").textContent =
+  dinheiro(entregues.length ? fat / entregues.length : 0);
   const notas=(reviews||[]).map(r=>Number(r.stars)).filter(n=>n>=1&&n<=5);
   document.getElementById("mediaAvaliacoes").textContent=notas.length?(notas.reduce((a,b)=>a+b,0)/notas.length).toFixed(1)+"/5":"—";
-  const ranking={};(itens||[]).forEach(i=>{const n=i.product_name||"Produto";ranking[n]=(ranking[n]||0)+Number(i.quantity||0);});
-  const top=Object.entries(ranking).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  const idsPedidosSemana = new Set(
+  entregues.map(p => String(p.id))
+);
+
+const ranking = {};
+
+(itens || []).forEach(i => {
+  if (!idsPedidosSemana.has(String(i.order_id))) return;
+
+  const nome = i.product_name || "Produto";
+  ranking[nome] = (ranking[nome] || 0) + Number(i.quantity || 0);
+});
+
+const top = Object.entries(ranking)
+  .sort((a,b) => b[1] - a[1])
+  .slice(0,10);
   document.getElementById("maisVendidos").innerHTML=top.length?`<div class="tabela-wrap"><table><thead><tr><th>Produto</th><th>Unidades</th></tr></thead><tbody>${top.map(([n,q])=>`<tr><td>${escapar(n)}</td><td>${q}</td></tr>`).join("")}</tbody></table></div>`:"Ainda não há itens vendidos.";
 }
 
