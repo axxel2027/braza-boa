@@ -372,7 +372,10 @@ async function editarCategoria(id){
   document.getElementById("categoriaOrdem").value=data.sort_order||0;
   document.getElementById("categoriaAtiva").checked=!!data.is_active;
 
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById("categoriaNome").scrollIntoView({
+  behavior: "smooth",
+  block: "center"
+});
 }
 
 async function alternarCategoria(id,valor){
@@ -450,7 +453,10 @@ async function editarProduto(id){
   document.getElementById("produtoCategoria").value=data.category_id||"";document.getElementById("produtoFoto").value=data.image_url||"";
   document.getElementById("produtoEstoque").value=data.stock_quantity||0;document.getElementById("produtoDisponivel").checked=!!data.is_available;
   document.getElementById("tituloFormProduto").textContent="Editar produto";
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById("tituloFormProduto").scrollIntoView({
+  behavior: "smooth",
+  block: "center"
+});
 }
 async function alternarProduto(id,valor){
   const {error}=await supabaseClient.from("products").update({is_available:valor}).eq("id",id);
@@ -497,7 +503,10 @@ async function editarComplemento(id){
   document.getElementById("complementoPreco").value=data.price;document.getElementById("complementoDescricao").value=data.description||"";
   document.getElementById("complementoFoto").value=data.image_url||"";document.getElementById("complementoOrdem").value=data.sort_order||0;
   document.getElementById("complementoAtivo").checked=!!data.is_active;document.getElementById("tituloFormComplemento").textContent="Editar complemento";
-  window.scrollTo({top:0,behavior:"smooth"});
+  document.getElementById("tituloFormComplemento").scrollIntoView({
+  behavior: "smooth",
+  block: "center"
+});
 }
 async function alternarComplemento(id,valor){
   const {error}=await supabaseClient.from("complements").update({is_active:valor}).eq("id",id);
