@@ -32,7 +32,39 @@ button:disabled{opacity:.5;cursor:not-allowed}.sec{background:#3f3f46}.danger{ba
 #painel{display:none}.aba-admin{display:none}
 table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;border-bottom:1px solid var(--borda);vertical-align:top}th{color:var(--amarelo)}
 .tabela-wrap{overflow-x:auto}
-@media(max-width:700px){body{padding:12px}.resumo{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-form{grid-template-columns:1fr}.card{padding:14px}.numero{font-size:22px}button{font-size:13px}}
+
+/* Organização visual do cardápio */
+.cabecalho-secao{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cabecalho-secao p{margin:5px 0;color:var(--cinza)}
+.area-cadastro{display:none;margin-top:14px;padding:16px;background:#101013;border:1px solid var(--borda);border-radius:12px}
+.area-cadastro.aberto{display:block}
+.lista-categorias{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:14px}
+.categoria-card{background:#111114;border:1px solid var(--borda);border-radius:11px;padding:13px;min-width:0}
+.categoria-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.categoria-topo b{font-size:15px}
+.produtos-categoria{margin:16px 0;padding:15px;background:#141417;border:1px solid var(--borda);border-radius:13px}
+.produtos-categoria-titulo{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;border-bottom:1px solid var(--borda);padding-bottom:10px;margin-bottom:5px}
+.produto-admin{display:flex;align-items:flex-start;gap:13px;padding:14px 0;border-bottom:1px solid #303035}
+.produto-admin:last-child{border-bottom:0}
+.produto-admin .preview{float:none;flex:0 0 74px}
+.produto-info{flex:1;min-width:0}
+.produto-info b{display:block;margin:2px 0 6px}
+.acoes-item{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.acoes-item button{margin:2px 3px 2px 0}
+.lista-complementos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.complemento-admin{display:flex;align-items:flex-start;gap:12px;padding:13px;background:#111114;border:1px solid var(--borda);border-radius:11px;min-width:0}
+.complemento-admin .preview{float:none;flex:0 0 62px;width:62px;height:62px}
+.complemento-info{flex:1;min-width:0}
+.complemento-info b{display:block;margin:2px 0 5px}
+.botao-cadastro{background:#166534}
+.botao-cadastro:hover{background:#15803d}
+.vazio{padding:18px;text-align:center;color:var(--cinza);background:#111114;border:1px dashed var(--borda);border-radius:10px}
+.form-acoes{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+@media(max-width:700px){
+ body{padding:12px}.resumo{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-form{grid-template-columns:1fr}.card{padding:14px}.numero{font-size:22px}button{font-size:13px}
+ .produto-admin{gap:9px}.produto-admin .preview{width:60px;height:60px;flex-basis:60px}
+ .lista-complementos{grid-template-columns:1fr}.lista-categorias{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
@@ -80,67 +112,90 @@ table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:9px;bord
   </section>
 
   <section id="aba-cardapio" class="aba-admin">
-    <div class="card">
-  <h3>Gerenciar categorias</h3>
-
-  <input type="hidden" id="categoriaId">
-
-  <label>Nome da categoria</label>
-  <input id="categoriaNome" placeholder="Ex.: Bebidas">
-
-  <label>Ordem de exibição</label>
-  <input id="categoriaOrdem" type="number" min="0" value="1">
-
-  <label>
-    <input id="categoriaAtiva" type="checkbox" checked
-      style="display:inline;width:auto;margin-right:8px">
-    Categoria ativa
-  </label>
-
-  <button onclick="salvarCategoria()">SALVAR CATEGORIA</button>
-  <button class="sec" onclick="limparFormCategoria()">CANCELAR E LIMPAR</button>
-
-  <div class="linha">
-    <h3>Categorias cadastradas</h3>
-    <div id="listaCategorias">Carregando categorias...</div>
-  </div>
-    </div>
     <h2>Gerenciamento do cardápio</h2>
+    <p class="muted">Organize as categorias e mantenha os produtos separados por seção.</p>
+
     <div class="card">
-      <h3 id="tituloFormProduto">Cadastrar produto</h3>
-      <input type="hidden" id="produtoId">
-      <div class="grid-form">
-        <div><label>Nome do produto</label><input id="produtoNome" placeholder="Ex.: Jantinha de carne"></div>
-        <div><label>Preço (R$)</label><input id="produtoPreco" type="number" min="0.01" step="0.01" placeholder="15.90"></div>
-        <div><label>Categoria</label><select id="produtoCategoria"><option value="">Carregando categorias...</option></select></div>
-        <div><label>Quantidade em estoque (opcional)</label><input id="produtoEstoque" type="number" min="0" step="1" value="0"></div>
+      <div class="cabecalho-secao">
+        <div><h3>📂 Categorias</h3><p>Cadastre e organize as seções do seu cardápio.</p></div>
+        <button class="botao-cadastro" onclick="abrirForm('formCategoria')">＋ Cadastrar categoria</button>
       </div>
-      <label>Descrição</label><textarea id="produtoDescricao" placeholder="Descrição do produto"></textarea>
-      <label>Foto do produto (URL)</label><input id="produtoFoto" type="url" placeholder="https://...">
-      <label><input id="produtoDisponivel" type="checkbox" checked style="display:inline;width:auto;margin-right:8px">Disponível para venda</label>
-      <button onclick="salvarProduto()">SALVAR PRODUTO</button>
-      <button class="sec" onclick="limparFormProduto()">CANCELAR E LIMPAR</button>
+      <div id="formCategoria" class="area-cadastro">
+        <h3 id="tituloFormCategoria">Cadastrar categoria</h3>
+        <input type="hidden" id="categoriaId">
+        <label>Nome da categoria</label>
+        <input id="categoriaNome" placeholder="Ex.: Bebidas">
+        <label>Ordem de exibição</label>
+        <input id="categoriaOrdem" type="number" min="0" value="1">
+        <label><input id="categoriaAtiva" type="checkbox" checked style="display:inline;width:auto;margin-right:8px">Categoria ativa</label>
+        <div class="form-acoes">
+          <button onclick="salvarCategoria()">SALVAR CATEGORIA</button>
+          <button class="sec" onclick="cancelarCategoria()">CANCELAR</button>
+        </div>
+      </div>
+      <div class="linha">
+        <h3>Categorias cadastradas</h3>
+        <div id="listaCategorias">Carregando categorias...</div>
+      </div>
     </div>
-    <div class="card"><h3>Produtos cadastrados</h3><div id="listaProdutos">Carregando...</div></div>
+
+    <div class="card">
+      <div class="cabecalho-secao">
+        <div><h3>🍽️ Produtos</h3><p>Os produtos aparecem agrupados pela categoria cadastrada.</p></div>
+        <button class="botao-cadastro" onclick="novoProduto()">＋ Cadastrar produto</button>
+      </div>
+      <div id="formProduto" class="area-cadastro">
+        <h3 id="tituloFormProduto">Cadastrar produto</h3>
+        <input type="hidden" id="produtoId">
+        <div class="grid-form">
+          <div><label>Nome do produto</label><input id="produtoNome" placeholder="Ex.: Jantinha de carne"></div>
+          <div><label>Preço (R$)</label><input id="produtoPreco" type="number" min="0.01" step="0.01" placeholder="15.90"></div>
+          <div><label>Categoria</label><select id="produtoCategoria"><option value="">Carregando categorias...</option></select></div>
+          <div><label>Quantidade em estoque (opcional)</label><input id="produtoEstoque" type="number" min="0" step="1" value="0"></div>
+        </div>
+        <label>Descrição</label><textarea id="produtoDescricao" placeholder="Descrição do produto"></textarea>
+        <label>Foto do produto (URL)</label><input id="produtoFoto" type="url" placeholder="https://...">
+        <label><input id="produtoDisponivel" type="checkbox" checked style="display:inline;width:auto;margin-right:8px">Disponível para venda</label>
+        <div class="form-acoes">
+          <button onclick="salvarProduto()">SALVAR PRODUTO</button>
+          <button class="sec" onclick="cancelarProduto()">CANCELAR</button>
+        </div>
+      </div>
+      <div class="linha">
+        <h3>Produtos por categoria</h3>
+        <div id="listaProdutos">Carregando...</div>
+      </div>
+    </div>
   </section>
 
   <section id="aba-complementos" class="aba-admin">
     <h2>Gerenciamento de complementos</h2>
     <div class="card">
-      <h3 id="tituloFormComplemento">Cadastrar complemento</h3>
-      <input type="hidden" id="complementoId">
-      <div class="grid-form">
-        <div><label>Nome</label><input id="complementoNome" placeholder="Ex.: Ovo frito"></div>
-        <div><label>Preço (R$)</label><input id="complementoPreco" type="number" min="0.01" step="0.01" placeholder="3.00"></div>
-        <div><label>Ordem de exibição</label><input id="complementoOrdem" type="number" min="0" step="1" value="1"></div>
-        <div><label>Foto (URL, opcional)</label><input id="complementoFoto" type="url" placeholder="https://..."></div>
+      <div class="cabecalho-secao">
+        <div><h3>🥗 Complementos</h3><p>Adicionais disponíveis para os clientes incluírem no pedido.</p></div>
+        <button class="botao-cadastro" onclick="novoComplemento()">＋ Cadastrar complemento</button>
       </div>
-      <label>Descrição</label><textarea id="complementoDescricao" placeholder="Descrição opcional"></textarea>
-      <label><input id="complementoAtivo" type="checkbox" checked style="display:inline;width:auto;margin-right:8px">Ativo no cardápio</label>
-      <button onclick="salvarComplemento()">SALVAR COMPLEMENTO</button>
-      <button class="sec" onclick="limparFormComplemento()">CANCELAR E LIMPAR</button>
+      <div id="formComplemento" class="area-cadastro">
+        <h3 id="tituloFormComplemento">Cadastrar complemento</h3>
+        <input type="hidden" id="complementoId">
+        <div class="grid-form">
+          <div><label>Nome</label><input id="complementoNome" placeholder="Ex.: Ovo frito"></div>
+          <div><label>Preço (R$)</label><input id="complementoPreco" type="number" min="0.01" step="0.01" placeholder="3.00"></div>
+          <div><label>Ordem de exibição</label><input id="complementoOrdem" type="number" min="0" step="1" value="1"></div>
+          <div><label>Foto (URL, opcional)</label><input id="complementoFoto" type="url" placeholder="https://..."></div>
+        </div>
+        <label>Descrição</label><textarea id="complementoDescricao" placeholder="Descrição opcional"></textarea>
+        <label><input id="complementoAtivo" type="checkbox" checked style="display:inline;width:auto;margin-right:8px">Ativo no cardápio</label>
+        <div class="form-acoes">
+          <button onclick="salvarComplemento()">SALVAR COMPLEMENTO</button>
+          <button class="sec" onclick="cancelarComplemento()">CANCELAR</button>
+        </div>
+      </div>
+      <div class="linha">
+        <h3>Complementos cadastrados</h3>
+        <div id="listaComplementos">Carregando...</div>
+      </div>
     </div>
-    <div class="card"><h3>Complementos cadastrados</h3><div id="listaComplementos">Carregando...</div></div>
   </section>
 
   <section id="aba-avaliacoes" class="aba-admin">
@@ -195,6 +250,28 @@ function dataHora(v){return v?new Date(v).toLocaleString("pt-BR"):"—";}
 function urlImagem(v){try{const u=new URL(v);return ["https:","http:"].includes(u.protocol)?u.href:"";}catch{return "";}}
 function erroTela(el,erro){el.textContent="Erro: "+(erro?.message||erro);}
 
+function abrirForm(id){
+  const form=document.getElementById(id);
+  if(form)form.classList.add("aberto");
+}
+function fecharForm(id){
+  const form=document.getElementById(id);
+  if(form)form.classList.remove("aberto");
+}
+function novoProduto(){
+  limparFormProduto();
+  abrirForm("formProduto");
+  document.getElementById("formProduto").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function novoComplemento(){
+  limparFormComplemento();
+  abrirForm("formComplemento");
+  document.getElementById("formComplemento").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function cancelarCategoria(){limparFormCategoria();fecharForm("formCategoria");}
+function cancelarProduto(){limparFormProduto();fecharForm("formProduto");}
+function cancelarComplemento(){limparFormComplemento();fecharForm("formComplemento");}
+
 async function verificarLogin(){
   const {data,error}=await supabaseClient.auth.getSession();
   if(error||!data.session)return;
@@ -221,10 +298,10 @@ function abrirAba(nome){
   document.querySelectorAll(".menu-admin button").forEach(b=>b.classList.toggle("ativo",b.dataset.aba===nome));
   const sec=document.getElementById("aba-"+nome);if(sec)sec.style.display="block";
   const acoes={inicio:carregarResumo,pedidos:carregarPedidos,cardapio:async()=>{
-  await carregarCategorias();
-  await carregarListaCategorias();
-  await carregarProdutos();
-},complementos:carregarComplementos,avaliacoes:carregarAvaliacoes,desempenho:carregarDesempenho,configuracoes:carregarConfiguracoes};
+    await carregarCategorias();
+    await carregarListaCategorias();
+    await carregarProdutos();
+  },complementos:carregarComplementos,avaliacoes:carregarAvaliacoes,desempenho:carregarDesempenho,configuracoes:carregarConfiguracoes};
   if(acoes[nome])acoes[nome]();
 }
 
@@ -286,120 +363,65 @@ function limparFormCategoria(){
   document.getElementById("categoriaNome").value="";
   document.getElementById("categoriaOrdem").value="1";
   document.getElementById("categoriaAtiva").checked=true;
+  document.getElementById("tituloFormCategoria").textContent="Cadastrar categoria";
 }
-
 async function salvarCategoria(){
   const id=document.getElementById("categoriaId").value;
   const nome=document.getElementById("categoriaNome").value.trim();
   const ordem=Number(document.getElementById("categoriaOrdem").value||0);
   const ativa=document.getElementById("categoriaAtiva").checked;
-
-  if(!nome){
-    alert("Informe o nome da categoria.");
-    return;
-  }
-
-  const dados={
-    name:nome,
-    sort_order:ordem,
-    is_active:ativa
-  };
-
-  const req=id
-    ?supabaseClient.from("categories").update(dados).eq("id",id)
-    :supabaseClient.from("categories").insert([dados]);
-
+  if(!nome){alert("Informe o nome da categoria.");return;}
+  const dados={name:nome,sort_order:ordem,is_active:ativa};
+  const req=id?supabaseClient.from("categories").update(dados).eq("id",id):supabaseClient.from("categories").insert([dados]);
   const {error}=await req;
-
-  if(error){
-    alert("Erro ao salvar categoria: "+error.message);
-    return;
-  }
-
+  if(error){alert("Erro ao salvar categoria: "+error.message);return;}
   alert(id?"Categoria atualizada!":"Categoria cadastrada!");
-  limparFormCategoria();
-  await carregarListaCategorias();
-  await carregarCategorias();
+  limparFormCategoria();fecharForm("formCategoria");
+  await carregarListaCategorias();await carregarCategorias();await carregarProdutos();
 }
-
 async function carregarListaCategorias(){
   const el=document.getElementById("listaCategorias");
   el.textContent="Carregando categorias...";
-
-  const {data,error}=await supabaseClient
-    .from("categories")
-    .select("*")
-    .order("sort_order");
-
-  if(error){
-    erroTela(el,error);
-    return;
-  }
-
-  if(!data?.length){
-    el.textContent="Nenhuma categoria cadastrada.";
-    return;
-  }
-
+  const {data,error}=await supabaseClient.from("categories").select("*").order("sort_order");
+  if(error){erroTela(el,error);return;}
+  if(!data?.length){el.innerHTML='<div class="vazio">Nenhuma categoria cadastrada.</div>';return;}
+  el.className="lista-categorias";
   el.innerHTML=data.map(c=>`
-    <div class="item">
-      <b>${escapar(c.name)}</b>
-      <p>
-        <span class="pill">${c.is_active?"Ativa":"Inativa"}</span>
-      </p>
-      <button onclick="editarCategoria('${c.id}')">EDITAR</button>
-      <button class="sec" onclick="alternarCategoria('${c.id}',${!c.is_active})">
-        ${c.is_active?"DESATIVAR":"ATIVAR"}
-      </button>
-    </div>
-  `).join("");
+    <div class="categoria-card">
+      <div class="categoria-topo"><b>${escapar(c.name)}</b><span class="pill">${c.is_active?"Ativa":"Inativa"}</span></div>
+      <p class="muted">Ordem: ${Number(c.sort_order||0)}</p>
+      <div class="acoes-item">
+        <button onclick="editarCategoria('${c.id}')">EDITAR</button>
+        <button class="sec" onclick="alternarCategoria('${c.id}',${!c.is_active})">${c.is_active?"DESATIVAR":"ATIVAR"}</button>
+      </div>
+    </div>`).join("");
 }
-
 async function editarCategoria(id){
-  const {data,error}=await supabaseClient
-    .from("categories")
-    .select("*")
-    .eq("id",id)
-    .single();
-
-  if(error){
-    alert(error.message);
-    return;
-  }
-
+  const {data,error}=await supabaseClient.from("categories").select("*").eq("id",id).single();
+  if(error){alert(error.message);return;}
   document.getElementById("categoriaId").value=data.id;
   document.getElementById("categoriaNome").value=data.name||"";
   document.getElementById("categoriaOrdem").value=data.sort_order||0;
   document.getElementById("categoriaAtiva").checked=!!data.is_active;
-
-  document.getElementById("categoriaNome").scrollIntoView({
-  behavior: "smooth",
-  block: "center"
-});
+  document.getElementById("tituloFormCategoria").textContent="Editar categoria";
+  abrirForm("formCategoria");
+  document.getElementById("formCategoria").scrollIntoView({behavior:"smooth",block:"start"});
 }
-
 async function alternarCategoria(id,valor){
-  const {error}=await supabaseClient
-    .from("categories")
-    .update({is_active:valor})
-    .eq("id",id);
-
-  if(error){
-    alert("Erro ao atualizar categoria: "+error.message);
-    return;
-  }
-
-  await carregarListaCategorias();
-  await carregarCategorias();
+  const {error}=await supabaseClient.from("categories").update({is_active:valor}).eq("id",id);
+  if(error){alert("Erro ao atualizar categoria: "+error.message);return;}
+  await carregarListaCategorias();await carregarCategorias();await carregarProdutos();
 }
-  
 async function carregarCategorias(){
   const campo=document.getElementById("produtoCategoria");
   const {data,error}=await supabaseClient.from("categories").select("id,name").eq("is_active",true).order("sort_order");
   if(error){campo.innerHTML='<option value="">Erro ao carregar categorias</option>';console.error(error);return;}
+  const selecionada=campo.value;
   campo.innerHTML='<option value="">Selecione uma categoria</option>';
   (data||[]).forEach(c=>{const o=document.createElement("option");o.value=c.id;o.textContent=c.name;campo.appendChild(o);});
+  if(selecionada)campo.value=selecionada;
 }
+
 function limparFormProduto(){
   ["produtoId","produtoNome","produtoPreco","produtoDescricao","produtoFoto"].forEach(id=>document.getElementById(id).value="");
   document.getElementById("produtoCategoria").value="";
@@ -422,28 +444,43 @@ async function salvarProduto(){
   const {error}=await req;
   if(error){alert("Erro ao salvar produto: "+error.message);return;}
   alert(id?"Produto atualizado.":"Produto cadastrado.");
-  limparFormProduto();await carregarProdutos();
+  limparFormProduto();fecharForm("formProduto");await carregarProdutos();
 }
 async function carregarProdutos(){
   const el=document.getElementById("listaProdutos");el.textContent="Carregando produtos...";
-  const [{data:ps,error},{data:cs}]=await Promise.all([
+  const [{data:ps,error},{data:cs,error:erroCats}]=await Promise.all([
     supabaseClient.from("products").select("*").order("sort_order").order("name"),
-    supabaseClient.from("categories").select("id,name")
+    supabaseClient.from("categories").select("id,name,sort_order")
   ]);
   if(error){erroTela(el,error);return;}
-  const cats=Object.fromEntries((cs||[]).map(c=>[c.id,c.name]));
-  if(!ps?.length){el.textContent="Nenhum produto cadastrado.";return;}
-  el.innerHTML=ps.map(p=>{
-    const img=urlImagem(p.image_url);
-    return `<div class="item">${img?`<img class="preview" src="${escapar(img)}" alt="">`:""}
-      <b>${escapar(p.name)}</b><div>${dinheiro(p.price)} · ${escapar(cats[p.category_id]||"Sem categoria")}</div>
-      <small>${escapar(p.description||"Sem descrição")} · Estoque: ${Number(p.stock_quantity||0)}</small>
-      <p><span class="pill">${p.is_active?"Ativo":"Inativo"}</span> <span class="pill">${p.is_available?"Disponível":"Indisponível"}</span></p>
-      <button onclick="editarProduto('${p.id}')">EDITAR</button>
-      <button class="warn" onclick="alternarProduto('${p.id}',${!p.is_available})">${p.is_available?"MARCAR INDISPONÍVEL":"MARCAR DISPONÍVEL"}</button>
-      <button class="sec" onclick="ativarProduto('${p.id}',${!p.is_active})">${p.is_active?"DESATIVAR":"ATIVAR"}</button>
-      <button class="danger" onclick="excluirProduto('${p.id}')">EXCLUIR</button></div>`;
-  }).join("");
+  if(erroCats){erroTela(el,erroCats);return;}
+  if(!ps?.length){el.innerHTML='<div class="vazio">Nenhum produto cadastrado.</div>';return;}
+  const categorias=[...(cs||[])].sort((a,b)=>Number(a.sort_order||0)-Number(b.sort_order||0));
+  const semCategoria=ps.filter(p=>!categorias.some(c=>c.id===p.category_id));
+  const grupos=categorias.map(c=>({categoria:c,produtos:ps.filter(p=>p.category_id===c.id)})).filter(g=>g.produtos.length);
+  if(semCategoria.length)grupos.push({categoria:{name:"Sem categoria"},produtos:semCategoria});
+  el.innerHTML=grupos.map(g=>`
+    <div class="produtos-categoria">
+      <div class="produtos-categoria-titulo"><h3>${escapar(g.categoria.name)}</h3><span class="pill">${g.produtos.length} produto(s)</span></div>
+      ${g.produtos.map(p=>{
+        const img=urlImagem(p.image_url);
+        return `<div class="produto-admin">
+          ${img?`<img class="preview" src="${escapar(img)}" alt="">`:'<div class="preview" style="display:flex;align-items:center;justify-content:center;color:#777">🍽️</div>'}
+          <div class="produto-info">
+            <b>${escapar(p.name)}</b>
+            <strong style="color:var(--amarelo)">${dinheiro(p.price)}</strong>
+            <p class="muted">${escapar(p.description||"Sem descrição")} · Estoque: ${Number(p.stock_quantity||0)}</p>
+            <p><span class="pill">${p.is_active?"Ativo":"Inativo"}</span> <span class="pill">${p.is_available?"Disponível":"Indisponível"}</span></p>
+            <div class="acoes-item">
+              <button onclick="editarProduto('${p.id}')">EDITAR</button>
+              <button class="warn" onclick="alternarProduto('${p.id}',${!p.is_available})">${p.is_available?"INDISPONÍVEL":"DISPONÍVEL"}</button>
+              <button class="sec" onclick="ativarProduto('${p.id}',${!p.is_active})">${p.is_active?"DESATIVAR":"ATIVAR"}</button>
+              <button class="danger" onclick="excluirProduto('${p.id}')">EXCLUIR</button>
+            </div>
+          </div>
+        </div>`;
+      }).join("")}
+    </div>`).join("");
 }
 async function editarProduto(id){
   const {data,error}=await supabaseClient.from("products").select("*").eq("id",id).single();
@@ -453,10 +490,8 @@ async function editarProduto(id){
   document.getElementById("produtoCategoria").value=data.category_id||"";document.getElementById("produtoFoto").value=data.image_url||"";
   document.getElementById("produtoEstoque").value=data.stock_quantity||0;document.getElementById("produtoDisponivel").checked=!!data.is_available;
   document.getElementById("tituloFormProduto").textContent="Editar produto";
-  document.getElementById("tituloFormProduto").scrollIntoView({
-  behavior: "smooth",
-  block: "center"
-});
+  abrirForm("formProduto");
+  document.getElementById("formProduto").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function alternarProduto(id,valor){
   const {error}=await supabaseClient.from("products").update({is_available:valor}).eq("id",id);
@@ -486,16 +521,31 @@ async function salvarComplemento(){
   const dados={name:nome,price:preco,description:document.getElementById("complementoDescricao").value.trim(),image_url:document.getElementById("complementoFoto").value.trim()||null,sort_order:Number(document.getElementById("complementoOrdem").value||0),is_active:document.getElementById("complementoAtivo").checked};
   const req=id?supabaseClient.from("complements").update(dados).eq("id",id):supabaseClient.from("complements").insert([dados]);
   const {error}=await req;if(error){alert("Erro ao salvar complemento: "+error.message);return;}
-  alert(id?"Complemento atualizado.":"Complemento cadastrado.");limparFormComplemento();await carregarComplementos();
+  alert(id?"Complemento atualizado.":"Complemento cadastrado.");limparFormComplemento();fecharForm("formComplemento");await carregarComplementos();
 }
 async function carregarComplementos(){
   const el=document.getElementById("listaComplementos");el.textContent="Carregando...";
   const {data,error}=await supabaseClient.from("complements").select("*").order("sort_order");
-  if(error){erroTela(el,error);return;}if(!data?.length){el.textContent="Nenhum complemento cadastrado.";return;}
-  el.innerHTML=data.map(c=>`<div class="item"><b>${escapar(c.name)}</b> — ${dinheiro(c.price)}<p><small>${escapar(c.description||"Sem descrição")}</small></p><span class="pill">${c.is_active?"Ativo":"Inativo"}</span><p>
-    <button onclick="editarComplemento('${c.id}')">EDITAR</button>
-    <button class="sec" onclick="alternarComplemento('${c.id}',${!c.is_active})">${c.is_active?"DESATIVAR":"ATIVAR"}</button>
-    <button class="danger" onclick="excluirComplemento('${c.id}')">EXCLUIR</button></p></div>`).join("");
+  if(error){erroTela(el,error);return;}
+  if(!data?.length){el.innerHTML='<div class="vazio">Nenhum complemento cadastrado.</div>';return;}
+  el.className="lista-complementos";
+  el.innerHTML=data.map(c=>{
+    const img=urlImagem(c.image_url);
+    return `<div class="complemento-admin">
+      ${img?`<img class="preview" src="${escapar(img)}" alt="">`:'<div class="preview" style="display:flex;align-items:center;justify-content:center;color:#777">🥗</div>'}
+      <div class="complemento-info">
+        <b>${escapar(c.name)}</b>
+        <strong style="color:var(--amarelo)">${dinheiro(c.price)}</strong>
+        <p class="muted">${escapar(c.description||"Sem descrição")}</p>
+        <span class="pill">${c.is_active?"Ativo":"Inativo"}</span>
+        <div class="acoes-item">
+          <button onclick="editarComplemento('${c.id}')">EDITAR</button>
+          <button class="sec" onclick="alternarComplemento('${c.id}',${!c.is_active})">${c.is_active?"DESATIVAR":"ATIVAR"}</button>
+          <button class="danger" onclick="excluirComplemento('${c.id}')">EXCLUIR</button>
+        </div>
+      </div>
+    </div>`;
+  }).join("");
 }
 async function editarComplemento(id){
   const {data,error}=await supabaseClient.from("complements").select("*").eq("id",id).single();if(error){alert(error.message);return;}
@@ -503,10 +553,8 @@ async function editarComplemento(id){
   document.getElementById("complementoPreco").value=data.price;document.getElementById("complementoDescricao").value=data.description||"";
   document.getElementById("complementoFoto").value=data.image_url||"";document.getElementById("complementoOrdem").value=data.sort_order||0;
   document.getElementById("complementoAtivo").checked=!!data.is_active;document.getElementById("tituloFormComplemento").textContent="Editar complemento";
-  document.getElementById("tituloFormComplemento").scrollIntoView({
-  behavior: "smooth",
-  block: "center"
-});
+  abrirForm("formComplemento");
+  document.getElementById("formComplemento").scrollIntoView({behavior:"smooth",block:"start"});
 }
 async function alternarComplemento(id,valor){
   const {error}=await supabaseClient.from("complements").update({is_active:valor}).eq("id",id);
@@ -531,50 +579,21 @@ async function carregarDesempenho(){
     supabaseClient.from("reviews").select("stars")
   ]);
   if(e1||e2||e3){console.error(e1||e2||e3);document.getElementById("maisVendidos").textContent="Não foi possível carregar todos os dados. Verifique as permissões das tabelas.";return;}
-  const agora = new Date();
-const inicioSemana = new Date(agora);
-inicioSemana.setHours(0,0,0,0);
-
-const diaSemana = (inicioSemana.getDay() + 6) % 7;
-inicioSemana.setDate(inicioSemana.getDate() - diaSemana);
-
-const fimSemana = new Date(inicioSemana);
-fimSemana.setDate(fimSemana.getDate() + 7);
-
-const entregues = (pedidos || []).filter(p => {
-  const data = new Date(p.created_at);
-  return p.order_status === "delivered" &&
-    data >= inicioSemana &&
-    data < fimSemana;
-});
-
-const fat = entregues.reduce(
-  (s,p) => s + Number(p.total || 0), 0
-);
-
-document.getElementById("desempenhoPedidos").textContent = entregues.length;
-document.getElementById("desempenhoFaturamento").textContent = dinheiro(fat);
-
-document.getElementById("ticketMedio").textContent =
-  dinheiro(entregues.length ? fat / entregues.length : 0);
+  const agora=new Date();
+  const inicioSemana=new Date(agora);inicioSemana.setHours(0,0,0,0);
+  const diaSemana=(inicioSemana.getDay()+6)%7;inicioSemana.setDate(inicioSemana.getDate()-diaSemana);
+  const fimSemana=new Date(inicioSemana);fimSemana.setDate(fimSemana.getDate()+7);
+  const entregues=(pedidos||[]).filter(p=>{const data=new Date(p.created_at);return p.order_status==="delivered"&&data>=inicioSemana&&data<fimSemana;});
+  const fat=entregues.reduce((s,p)=>s+Number(p.total||0),0);
+  document.getElementById("desempenhoPedidos").textContent=entregues.length;
+  document.getElementById("desempenhoFaturamento").textContent=dinheiro(fat);
+  document.getElementById("ticketMedio").textContent=dinheiro(entregues.length?fat/entregues.length:0);
   const notas=(reviews||[]).map(r=>Number(r.stars)).filter(n=>n>=1&&n<=5);
   document.getElementById("mediaAvaliacoes").textContent=notas.length?(notas.reduce((a,b)=>a+b,0)/notas.length).toFixed(1)+"/5":"—";
-  const idsPedidosSemana = new Set(
-  entregues.map(p => String(p.id))
-);
-
-const ranking = {};
-
-(itens || []).forEach(i => {
-  if (!idsPedidosSemana.has(String(i.order_id))) return;
-
-  const nome = i.product_name || "Produto";
-  ranking[nome] = (ranking[nome] || 0) + Number(i.quantity || 0);
-});
-
-const top = Object.entries(ranking)
-  .sort((a,b) => b[1] - a[1])
-  .slice(0,10);
+  const idsPedidosSemana=new Set(entregues.map(p=>String(p.id)));
+  const ranking={};
+  (itens||[]).forEach(i=>{if(!idsPedidosSemana.has(String(i.order_id)))return;const nome=i.product_name||"Produto";ranking[nome]=(ranking[nome]||0)+Number(i.quantity||0);});
+  const top=Object.entries(ranking).sort((a,b)=>b[1]-a[1]).slice(0,10);
   document.getElementById("maisVendidos").innerHTML=top.length?`<div class="tabela-wrap"><table><thead><tr><th>Produto</th><th>Unidades</th></tr></thead><tbody>${top.map(([n,q])=>`<tr><td>${escapar(n)}</td><td>${q}</td></tr>`).join("")}</tbody></table></div>`:"Ainda não há itens vendidos.";
 }
 
